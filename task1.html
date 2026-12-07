@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 - JavaScript Practice Console</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+header p {
+    margin-top: 10px;
+    color: #dbeafe;
+}
+
+.task {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+h2 {
+    color: #1d4ed8;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.description {
+    color: #64748b;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 13px 0 6px;
+}
+
+input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+    margin-right: 6px;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+.output {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 14px;
+    margin-top: 14px;
+    border-radius: 5px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 40px;
+    line-height: 1.7;
+}
+
+.console {
+    background: #111827;
+    color: #86efac;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+.console h2 {
+    color: white;
+}
+
+.console p {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+#consoleOutput {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 400px;
+    overflow-y: auto;
+    font-family: Consolas, monospace;
+    line-height: 1.7;
+}
+
+.clear {
+    background: #64748b;
+}
+
+.clear:hover {
+    background: #475569;
+}
+
+.hint {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>JavaScript Practice Console</h1>
+    <p>Day 5 | JavaScript Language Basics</p>
+    <p>Interactive Practice | Real-Time Output</p>
+</header>
+
+
+<!-- TASK 1 -->
+<section class="task">
+<h2>Task 1: Variables</h2>
+<p class="description">Practice var, let and const.</p>
+
+<label>Enter your name:</label>
+<input type="text" id="nameInput" placeholder="Enter your name">
+
+<label>Enter your age:</label>
+<input type="number" id="ageInput" placeholder="Enter your age">
+
+<label>Enter your college name:</label>
+<input type="text" id="collegeInput" placeholder="Enter college name">
+
+<button onclick="task1()">Run Task 1</button>
+
+<div class="output" id="output1">Output will appear here.</div>
+</section>
+
+
+<!-- TASK 2 -->
+<section class="task">
+<h2>Task 2: Data Types</h2>
+<p class="description">Enter any value and automatically detect its data type.</p>
+
+<label>Enter any value:</label>
+<input type="text" id="typeInput"
+placeholder="Example: 25, Hello, true, null">
+
+<button onclick="task2()">Detect Data Type</button>
+
+<div class="output" id="output2">Output will appear here.</div>
+</section>
+
+
+<!-- TASK 3 -->
+<section class="task">
+<h2>Task 3: Arithmetic Operators</h2>
+<p class="description">Practice addition, subtraction, multiplication, division and remainder.</p>
+
+<label>Enter first number:</label>
+<input type="number" id="num1" placeholder="First number">
+
+<label>Enter second number:</label>
+<input type="number" id="num2" placeholder="Second number">
+
+<button onclick="task3()">Calculate</button>
+
+<div class="output" id="output3">Output will appear here.</div>
+</section>
+
+
+<!-- TASK 4 -->
+<section class="task">
+<h2>Task 4: Comparison and Logical Operators</h2>
+
+<label>Enter first number:</label>
+<input type="number" id="compare1" placeholder="First number">
+
+<label>Enter second number:</label>
+<input type="number" id="compare2" placeholder="Second number">
+
+<button onclick="task4()">Check Operators</button>
+
+<div class="output" id="output4">Output will appear here.</div>
+</section>
+
+
+<!-- TASK 5 -->
+<section class="task">
+<h2>Task 5: Even or Odd</h2>
+
+<label>Enter a number:</label>
+<input type="number" id="evenOddNumber" placeholder="Enter a number">
+
+<button onclick="task5()">Check Even or Odd</button>
+
+<div class="output" id="output5">Output will appear here.</div>
+</section>
+
+
+<!-- TASK 6 -->
+<section class="task">
+<h2>Task 6: Find the Largest of Three Numbers</h2>
+
+<label>Enter first number:</label>
+<input type="number" id="largest1" placeholder="First number">
+
+<label>Enter second number:</label>
+<input type="number" id="largest2" placeholder="Second number">
+
+<label>Enter third number:</label>
+<input type="number" id="largest3" placeholder="Third number">
+
+<button onclick="task6()">Find Largest Number</button>
+
+<div class="output" id="output6">Output will appear here.</div>
+</section>
+
+
+<!-- TASK 7 -->
+<section class="task">
+<h2>Task 7: Multiplication Tables</h2>
+
+<p class="description">
+<br>
+</p>
+
+<label>Enter table number:</label>
+<input type="number" id="tableNumber" placeholder="Example: 4">
+
+<label>Enter multiplication limit:</label>
+<input type="number" id="tableLimit" placeholder="Example: 20">
+
+<button onclick="task7()">Generate Multiplication Table</button>
+
+<div class="output" id="output7">Output will appear here.</div>
+</section>
+
+
+<!-- TASK 8 -->
+<section class="task">
+<h2>Task 8: Array Operations</h2>
+
+<p class="description">
+Enter numbers separated by commas. The program will create an array and calculate its values.
+</p>
+
+<label>Enter numbers separated by commas:</label>
+<input type="text" id="arrayInput"
+placeholder="Example: 10, 20, 30, 40, 50">
+
+<button onclick="task8()">Run Array Operations</button>
+
+<div class="output" id="output8">Output will appear here.</div>
+</section>
+
+
+<!-- LIVE CONSOLE -->
+<section class="console">
+<h2>Live JavaScript Console</h2>
+<p>All task results will appear here.</p>
+
+<div id="consoleOutput">
+Welcome to JavaScript Practice Console!
+
+Run a task to see the result here.
+</div>
+
+<button class="clear" onclick="clearConsole()">Clear Console</button>
+</section>
+
+
+<footer>
+JavaScript Practice | Day 5
+</footer>
+
+</div>
+
+
+<script>
+
+// COMMON OUTPUT FUNCTION
+
+function showOutput(task, message, outputId) {
+
+    document.getElementById(outputId).textContent = message;
+
+    const consoleBox = document.getElementById("consoleOutput");
+
+    consoleBox.textContent +=
+        "\n\n> " + task +
+        "\n" + message;
+
+    consoleBox.scrollTop = consoleBox.scrollHeight;
+}
+
+
+// CLEAR CONSOLE
+
+function clearConsole() {
+    document.getElementById("consoleOutput").textContent =
+        "Console cleared. Run a task to continue.";
+}
+
+
+// GET NUMBER FUNCTION
+
+function getNumber(id) {
+
+    const value = document.getElementById(id).value.trim();
+
+    if (value === "") {
+        throw new Error("Please enter the required number.");
+    }
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        throw new Error("Please enter a valid number.");
+    }
+
+    return number;
+}
+
+
+// TASK 1: VARIABLES
+
+function task1() {
+
+    const name = document.getElementById("nameInput").value.trim();
+    const ageValue = document.getElementById("ageInput").value.trim();
+    const college = document.getElementById("collegeInput").value.trim();
+
+    if (name === "" || ageValue === "" || college === "") {
+        showOutput("Task 1", "Please fill in all fields.", "output1");
+        return;
+    }
+
+    const age = Number(ageValue);
+
+    if (!Number.isInteger(age) || age < 0) {
+        showOutput("Task 1", "Please enter a valid age.", "output1");
+        return;
+    }
+
+    var studentName = name;
+    let studentAge = age;
+    const collegeName = college;
+
+    const message =
+        "Student Name: " + studentName +
+        "\nStudent Age: " + studentAge +
+        "\nCollege: " + collegeName +
+        "\n\nName Type: " + typeof studentName +
+        "\nAge Type: " + typeof studentAge +
+        "\nCollege Type: " + typeof collegeName;
+
+    showOutput("Task 1 - Variables", message, "output1");
+}
+
+
+// TASK 2: DATA TYPES
+
+function task2() {
+
+    const input = document.getElementById("typeInput").value.trim();
+
+    if (input === "") {
+        showOutput("Task 2", "Please enter a value.", "output2");
+        return;
+    }
+
+    let value;
+    let detectedType;
+
+    if (input.toLowerCase() === "true" ||
+        input.toLowerCase() === "false") {
+
+        value = input.toLowerCase() === "true";
+        detectedType = "Boolean";
+
+    } else if (input.toLowerCase() === "null") {
+
+        value = null;
+        detectedType = "Null";
+
+    } else if (input.toLowerCase() === "undefined") {
+
+        value = undefined;
+        detectedType = "Undefined";
+
+    } else if (Number.isFinite(Number(input))) {
+
+        value = Number(input);
+        detectedType = "Number";
+
+    } else {
+
+        value = input;
+        detectedType = "String";
+    }
+
+    const message =
+        "Entered Value: " + input +
+        "\nDetected Type: " + detectedType +
+        "\nType of Result: " + typeof value;
+
+    showOutput("Task 2 - Data Types", message, "output2");
+}
+
+
+// TASK 3: ARITHMETIC OPERATORS
+
+function task3() {
+
+    try {
+
+        const a = getNumber("num1");
+        const b = getNumber("num2");
+
+        const message =
+            "First Number: " + a +
+            "\nSecond Number: " + b +
+
+            "\n\nAddition: " + (a + b) +
+            "\nSubtraction: " + (a - b) +
+            "\nMultiplication: " + (a * b) +
+            "\nDivision: " + (b === 0 ? "Cannot divide by zero" : a / b) +
+            "\nRemainder: " + (b === 0 ? "Cannot divide by zero" : a % b);
+
+        showOutput("Task 3 - Arithmetic Operators", message, "output3");
+
+    } catch (error) {
+        showOutput("Task 3", error.message, "output3");
+    }
+}
+
+
+// TASK 4: COMPARISON AND LOGICAL OPERATORS
+
+function task4() {
+
+    try {
+
+        const a = getNumber("compare1");
+        const b = getNumber("compare2");
+
+        const message =
+            "First Number: " + a +
+            "\nSecond Number: " + b +
+
+            "\n\n--- Comparison Operators ---" +
+            "\na > b: " + (a > b) +
+            "\na < b: " + (a < b) +
+            "\na >= b: " + (a >= b) +
+            "\na <= b: " + (a <= b) +
+            "\na === b: " + (a === b) +
+            "\na !== b: " + (a !== b) +
+
+            "\n\n--- Logical Operators ---" +
+            "\na > 0 && b > 0: " + (a > 0 && b > 0) +
+            "\na > 0 || b > 0: " + (a > 0 || b > 0) +
+            "\n!(a > 0): " + !(a > 0);
+
+        showOutput("Task 4 - Comparison and Logical Operators",
+                   message, "output4");
+
+    } catch (error) {
+        showOutput("Task 4", error.message, "output4");
+    }
+}
+
+
+// TASK 5: EVEN OR ODD
+
+function task5() {
+
+    try {
+
+        const number = getNumber("evenOddNumber");
+
+        if (!Number.isInteger(number)) {
+            throw new Error("Please enter a whole number.");
+        }
+
+        let result;
+
+        if (number % 2 === 0) {
+            result = number + " is an EVEN number.";
+        } else {
+            result = number + " is an ODD number.";
+        }
+
+        showOutput("Task 5 - Even or Odd", result, "output5");
+
+    } catch (error) {
+        showOutput("Task 5", error.message, "output5");
+    }
+}
+
+
+// TASK 6: LARGEST OF THREE NUMBERS
+
+function task6() {
+
+    try {
+
+        const a = getNumber("largest1");
+        const b = getNumber("largest2");
+        const c = getNumber("largest3");
+
+        let result;
+
+        if (a === b && b === c) {
+            result = "All three numbers are equal: " + a;
+        } else if (a >= b && a >= c) {
+            result = "Largest number is: " + a;
+        } else if (b >= a && b >= c) {
+            result = "Largest number is: " + b;
+        } else {
+            result = "Largest number is: " + c;
+        }
+
+        const message =
+            "First Number: " + a +
+            "\nSecond Number: " + b +
+            "\nThird Number: " + c +
+            "\n\n" + result;
+
+        showOutput("Task 6 - Largest Number", message, "output6");
+
+    } catch (error) {
+        showOutput("Task 6", error.message, "output6");
+    }
+}
+
+
+// TASK 7: MULTIPLICATION TABLE
+
+function task7() {
+
+    try {
+
+        const i = getNumber("tableNumber");
+        const j = getNumber("tableLimit");
+
+        if (!Number.isInteger(i) || !Number.isInteger(j)) {
+            throw new Error("Please enter whole numbers.");
+        }
+
+        if (j < 1 || j > 1000) {
+            throw new Error("The limit must be between 1 and 1000.");
+        }
+
+        let result = "";
+
+        for (let count = 1; count <= j; count++) {
+
+            result += i + " x " + count + " = " +
+                      (i * count) + "\n";
+        }
+
+        const message =
+            "Multiplication Table: " + i +
+            "\nLimit: " + j +
+            "\n\n" + result;
+
+        showOutput("Task 7 - Multiplication Table", message, "output7");
+
+    } catch (error) {
+        showOutput("Task 7", error.message, "output7");
+    }
+}
+
+
+// TASK 8: ARRAY OPERATIONS
+
+function task8() {
+
+    const input = document.getElementById("arrayInput").value.trim();
+
+    if (input === "") {
+        showOutput("Task 8", "Please enter numbers.", "output8");
+        return;
+    }
+
+    const values = input.split(",").map(value => value.trim());
+
+    if (values.some(value => value === "")) {
+        showOutput("Task 8", "Please enter valid comma-separated numbers.", "output8");
+        return;
+    }
+
+    const numbers = values.map(Number);
+
+    if (numbers.some(number => !Number.isFinite(number))) {
+        showOutput("Task 8", "Only valid numbers are allowed.", "output8");
+        return;
+    }
+
+    const total = numbers.reduce((sum, number) => sum + number, 0);
+    const average = total / numbers.length;
+    const largest = Math.max(...numbers);
+    const smallest = Math.min(...numbers);
+
+    const message =
+        "Original Array: [" + numbers.join(", ") + "]" +
+        "\nArray Length: " + numbers.length +
+        "\nFirst Element: " + numbers[0] +
+        "\nLast Element: " + numbers[numbers.length - 1] +
+        "\nSum of Elements: " + total +
+        "\nAverage: " + average.toFixed(2) +
+        "\nLargest Element: " + largest +
+        "\nSmallest Element: " + smallest;
+
+    showOutput("Task 8 - Array Operations", message, "output8");
+}
+
+</script>
+
+</body>
+</html>

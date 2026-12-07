@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartCart - Shopping Bill Calculator</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="header-content">
+
+            <div>
+                <h1>🛒 SmartCart</h1>
+                <p>Your Smart Shopping Calculator</p>
+            </div>
+
+            <span class="cart-label">
+                Shopping Assistant
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <section class="welcome">
+
+            <h2>Calculate Your Shopping Bill</h2>
+
+            <p>
+                Enter your product details below.
+                Your bill will update automatically.
+            </p>
+
+        </section>
+
+
+        <!-- Calculator -->
+        <section class="calculator">
+
+
+            <!-- Product Details -->
+            <div class="card">
+
+                <h3>📦 Product Details</h3>
+
+                <div class="form-group">
+
+                    <label for="productName">
+                        Product Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productName"
+                        placeholder="Example: Wireless Headphones"
+                        maxlength="60"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="price">
+                        Price per Item (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="price"
+                        placeholder="Enter price"
+                        min="0.01"
+                        step="0.01"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="quantity">
+                        Quantity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        placeholder="Enter quantity"
+                        min="1"
+                        step="1"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="discount">
+                        Discount (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="discount"
+                        value="10"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                    >
+
+                    <small>Default discount: 10%</small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="gst">
+                        GST (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="gst"
+                        value="18"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                    >
+
+                </div>
+
+
+                <button id="resetBtn" class="reset-btn">
+                    ↻ Reset Calculator
+                </button>
+
+            </div>
+
+
+            <!-- Bill Summary -->
+            <div class="card">
+
+                <h3>🧾 Bill Summary</h3>
+
+
+                <div class="product-preview">
+
+                    <span>Selected Product</span>
+
+                    <strong id="displayProduct">
+                        No product selected
+                    </strong>
+
+                </div>
+
+
+                <div class="bill-row">
+
+                    <span>Price per item</span>
+
+                    <strong id="displayPrice">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="bill-row">
+
+                    <span>Quantity</span>
+
+                    <strong id="displayQuantity">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="bill-row">
+
+                    <span>Subtotal</span>
+
+                    <strong id="subtotal">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="bill-row discount-row">
+
+                    <span>Discount</span>
+
+                    <strong id="discountAmount">
+                        - ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="bill-row">
+
+                    <span>Amount after discount</span>
+
+                    <strong id="afterDiscount">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="bill-row">
+
+                    <span>GST</span>
+
+                    <strong id="gstAmount">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="total-box">
+
+                    <span>Final Amount</span>
+
+                    <h2 id="finalTotal">
+                        ₹0.00
+                    </h2>
+
+                </div>
+
+
+                <p id="message" class="message">
+                    Enter product details to calculate your bill.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Calculation Formula -->
+        <section class="info-card">
+
+            <h3>💡 How is your bill calculated?</h3>
+
+            <div class="formula">
+
+                <p>
+                    <strong>1. Subtotal</strong>
+                    = Price × Quantity
+                </p>
+
+                <p>
+                    <strong>2. Discount</strong>
+                    = Subtotal × Discount % / 100
+                </p>
+
+                <p>
+                    <strong>3. After Discount</strong>
+                    = Subtotal - Discount
+                </p>
+
+                <p>
+                    <strong>4. GST</strong>
+                    = After Discount × GST % / 100
+                </p>
+
+                <p>
+                    <strong>5. Final Amount</strong>
+                    = After Discount + GST
+                </p>
+
+            </div>
+
+            <div class="tip">
+
+                💡 Tip: Change the price, quantity, discount
+                or GST to see your bill update instantly.
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            SmartCart | JavaScript Debugging Practice
+        </p>
+
+    </footer>
+
+
+    <!-- Connect JavaScript -->
+    <script src="./script.js"></script>
+
+</body>
+
+</html>

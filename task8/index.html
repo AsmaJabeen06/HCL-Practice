@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modular To-Do & Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>Campus Task & Quiz Hub</h1>
+  <p>Organise your college work and test your JavaScript knowledge.</p>
+  <nav class="tabs">
+    <button class="tab active" data-tab="todoPanel">To-Do App</button>
+    <button class="tab" data-tab="quizPanel">Quiz</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section id="todoPanel" class="panel active-panel">
+    <div class="section-heading">
+      <div><p class="eyebrow">STAY ORGANISED</p><h2>My To-Do List</h2><p class="muted">Add, update, search and track your college tasks.</p></div>
+    </div>
+
+    <div class="stats">
+      <article><strong id="totalCount">0</strong><span>Total tasks</span></article>
+      <article><strong id="pendingCount">0</strong><span>Pending</span></article>
+      <article><strong id="completedCount">0</strong><span>Completed</span></article>
+    </div>
+
+    <section class="card">
+      <h3 id="formTitle">Add a task</h3>
+      <form id="taskForm" class="form-grid">
+        <label class="full">Task title *
+          <input id="taskTitle" maxlength="100" placeholder="Example: Complete JavaScript assignment" required>
+        </label>
+        <label>Category
+          <select id="taskCategory" required>
+            <option value="">Choose category</option>
+            <option>Assignment</option><option>Exam Preparation</option><option>Project</option><option>College</option><option>Personal</option>
+          </select>
+        </label>
+        <label>Priority
+          <select id="taskPriority" required>
+            <option value="">Choose priority</option>
+            <option>High</option><option>Medium</option><option>Low</option>
+          </select>
+        </label>
+        <label>Due date
+          <input id="taskDueDate" type="date">
+        </label>
+        <div class="form-actions full">
+          <button type="submit" id="saveTaskButton">Add Task</button>
+          <button type="button" class="button secondary" id="cancelEdit" hidden>Cancel</button>
+        </div>
+      </form>
+      <p id="taskMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <div class="list-heading"><h3>Your tasks</h3><span id="visibleCount" class="muted">0 shown</span></div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search tasks...">
+        <select id="statusFilter">
+          <option value="all">All tasks</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+  </section>
+
+  <section id="quizPanel" class="panel">
+    <div class="section-heading"><div><p class="eyebrow">KNOWLEDGE CHECK</p><h2>JavaScript Quiz</h2><p class="muted">Answer the questions and view your score.</p></div></div>
+    <section class="card quiz-card">
+      <form id="quizStartForm" class="form-grid">
+        <label>Student name
+          <input id="quizName" required maxlength="60" placeholder="Enter your name">
+        </label>
+        <label>Roll number
+          <input id="quizRoll" required maxlength="20" placeholder="Enter your roll number">
+        </label>
+        <div class="form-actions full"><button type="submit">Start Quiz</button></div>
+      </form>
+
+      <div id="quizArea" hidden>
+        <div class="quiz-meta"><span id="questionProgress">Question 1 of 8</span><span id="timer">Time: 90s</span></div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <h3 id="questionText"></h3>
+        <div id="answerOptions" class="answer-options"></div>
+        <button id="nextButton" type="button">Next Question</button>
+      </div>
+      <div id="quizResult" aria-live="polite"></div>
+    </section>
+  </section>
+</main>
+
+<footer>To-Do List | Quiz</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

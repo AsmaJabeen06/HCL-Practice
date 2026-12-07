@@ -1,0 +1,451 @@
+
+/* =================================
+   GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: white;
+    padding: 22px 7%;
+}
+
+.header-content {
+    max-width: 1150px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+.header-tag {
+    background: rgba(255,255,255,.16);
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.welcome h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   CARDS
+================================= */
+
+.card {
+    background: white;
+    padding: 26px;
+    margin-bottom: 24px;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+
+/* =================================
+   PRODUCT FORM
+================================= */
+
+.product-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 17px;
+
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.secondary-btn {
+    background: #64748b;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background: #475569;
+}
+
+
+/* =================================
+   MESSAGES
+================================= */
+
+.message {
+    margin-top: 13px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.message.error {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.message.success {
+    color: #15803d;
+    font-weight: bold;
+}
+
+
+/* =================================
+   SHOPPING CART
+================================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-heading span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th {
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 14px;
+}
+
+td {
+    font-size: 14px;
+}
+
+.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+}
+
+.quantity-input {
+    width: 75px;
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.remove-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 9px 12px;
+}
+
+.remove-btn:hover {
+    background: #fecaca;
+}
+
+
+/* =================================
+   BILL SUMMARY
+================================= */
+
+.bill-card {
+    max-width: 650px;
+    margin-left: auto;
+}
+
+.bill-card .form-group {
+    max-width: 280px;
+}
+
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.bill-row span {
+    color: #64748b;
+}
+
+.discount strong {
+    color: #16a34a;
+}
+
+
+/* =================================
+   FINAL AMOUNT
+================================= */
+
+.final-total {
+    background: #eff6ff;
+    padding: 23px;
+
+    border-radius: 11px;
+    margin-top: 22px;
+
+    text-align: center;
+}
+
+.final-total span {
+    color: #475569;
+    font-weight: bold;
+}
+
+.final-total h2 {
+    color: #1d4ed8;
+    font-size: 32px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =================================
+   ACTION BUTTON GROUP
+================================= */
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.button-group button {
+    flex: 1;
+}
+
+
+/* =================================
+   FORMULA SECTION
+================================= */
+
+.info-card p {
+    margin-bottom: 14px;
+    color: #475569;
+    line-height: 1.5;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 800px) {
+
+    .product-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .product-form {
+        grid-template-columns: 1fr;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .bill-card {
+        max-width: 100%;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+}
+
+
+/* =================================
+   PRINT BILL
+================================= */
+
+@media print {
+
+    .header,
+    .welcome,
+    .product-form,
+    .message,
+    .bill-card .form-group,
+    .button-group,
+    .info-card,
+    footer {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .card {
+        box-shadow: none;
+        border: none;
+    }
+
+    .cart-card,
+    .bill-card {
+        display: block !important;
+    }
+
+    .bill-card {
+        max-width: 100%;
+    }
+
+    .cart-card {
+        margin-bottom: 10px;
+    }
+
+    .header::after {
+        content: "";
+    }
+
+}

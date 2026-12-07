@@ -1,0 +1,24 @@
+TASK 12 – GITHUB COPILOT DEBUGGING
+
+Four bugs identified:
+1. Incorrect calculation (+ instead of *).
+2. Incorrect eligibility condition (> instead of >=).
+3. Incorrect loop boundary (< instead of <=).
+4. Asynchronous result not handled correctly.
+
+Copilot suggestion reviewed:
+Promise with async/await for getUserData().
+
+Checklist:
+1. Correctness – Pass
+2. Relevance – Pass
+3. Code Quality – Pass
+4. Security – Pass
+5. Testing – Pass
+
+Final Verdict: ACCEPT
+
+Reason:
+The Promise ensures that the user data is available
+before it is logged. The caller handles the asynchronous
+result using await.

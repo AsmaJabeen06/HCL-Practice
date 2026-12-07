@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Day 5 - JavaScript Practice</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f2f5fa;
+            color: #26354a;
+        }
+
+        header {
+            background: #173b70;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 950px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        h2 {
+            color: #173b70;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 12px 0 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5e2;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            background: #173b70;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2863a8;
+        }
+
+        .output {
+            background: #eef3fa;
+            border-left: 4px solid #173b70;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.7;
+            min-height: 25px;
+        }
+
+        .hint {
+            color: #65748b;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #173b70;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CampusConnect</h1>
+    <h3>Day 5 - JavaScript Practice</h3>
+    <p>Learn JavaScript through interactive exercises</p>
+</header>
+
+<div class="container">
+
+    <!-- TASK 1: VARIABLES -->
+
+    <div class="card">
+        <h2>Task 1: Variables</h2>
+        <p>Enter your own student details.</p>
+
+        <label>Student Name</label>
+        <input type="text" id="studentName"
+            placeholder="Enter your name">
+
+        <label>Department</label>
+        <input type="text" id="department"
+            placeholder="Enter your department">
+
+        <label>College Name</label>
+        <input type="text" id="college"
+            placeholder="Enter your college name">
+
+        <button onclick="variablesTask()">Submit</button>
+
+        <div class="output" id="output1"></div>
+    </div>
+
+
+    <!-- TASK 2: DATA TYPES -->
+
+    <div class="card">
+        <h2>Task 2: Data Types</h2>
+        <p>Enter a value and select its data type.</p>
+
+        <label>Enter Value</label>
+        <input type="text" id="dataValue"
+            placeholder="Enter any value">
+
+        <label>Select Data Type</label>
+        <select id="dataType">
+            <option value="">Select Data Type</option>
+            <option value="string">String</option>
+            <option value="number">Number</option>
+            <option value="boolean">Boolean</option>
+            <option value="null">Null</option>
+            <option value="undefined">Undefined</option>
+        </select>
+
+        <button onclick="dataTypesTask()">Check Data Type</button>
+
+        <div class="output" id="output2"></div>
+    </div>
+
+
+    <!-- TASK 3: OPERATORS -->
+
+    <div class="card">
+        <h2>Task 3: Operators</h2>
+        <p>Enter two numbers to perform arithmetic operations.</p>
+
+        <div class="grid">
+            <div>
+                <label>First Number</label>
+                <input type="number" id="numA" placeholder="Enter first number">
+            </div>
+
+            <div>
+                <label>Second Number</label>
+                <input type="number" id="numB" placeholder="Enter second number">
+            </div>
+        </div>
+
+        <button onclick="operatorsTask()">Calculate</button>
+
+        <div class="output" id="output3"></div>
+    </div>
+
+
+    <!-- TASK 4: TYPE COERCION -->
+
+    <div class="card">
+        <h2>Task 4: Type Coercion</h2>
+        <p>Enter two values and choose an operation.</p>
+
+        <label>First Value</label>
+        <input type="text" id="coerceA"
+            placeholder="Enter first value">
+
+        <label>Second Value</label>
+        <input type="text" id="coerceB"
+            placeholder="Enter second value">
+
+        <label>Select Operation</label>
+        <select id="coerceOperation">
+            <option value="">Select Operation</option>
+            <option value="add">Addition (+)</option>
+            <option value="subtract">Subtraction (-)</option>
+            <option value="multiply">Multiplication (*)</option>
+            <option value="divide">Division (/)</option>
+            <option value="equal">Loose Equality (==)</option>
+            <option value="strict">Strict Equality (===)</option>
+        </select>
+
+        <button onclick="coercionTask()">Check Output</button>
+
+        <div class="output" id="output4"></div>
+    </div>
+
+
+    <!-- TASK 5: CONDITIONS -->
+
+    <div class="card">
+        <h2>Task 5: Conditions</h2>
+        <p>Enter a number to check whether it is even or odd.</p>
+
+        <label>Enter Number</label>
+        <input type="number" id="evenNumber"
+            placeholder="Enter a number">
+
+        <button onclick="checkEvenOdd()">Check Number</button>
+
+        <div class="output" id="output5"></div>
+
+        <hr>
+
+        <h3>Find the Largest Number</h3>
+
+        <label>First Number</label>
+        <input type="number" id="largest1" placeholder="Enter first number">
+
+        <label>Second Number</label>
+        <input type="number" id="largest2" placeholder="Enter second number">
+
+        <label>Third Number</label>
+        <input type="number" id="largest3" placeholder="Enter third number">
+
+        <button onclick="findLargest()">Find Largest</button>
+
+        <div class="output" id="largestOutput"></div>
+    </div>
+
+
+    <!-- TASK 6: LOOPS -->
+
+    <div class="card">
+        <h2>Task 6: Loops</h2>
+        <p>Enter a number to generate its multiplication table.</p>
+
+        <label>Enter Table Number</label>
+        <input type="number" id="tableNumber"
+            placeholder="Enter a number">
+
+        <label>Enter Table Limit</label>
+        <input type="number" id="tableLimit"
+            placeholder="Enter limit">
+
+        <button onclick="loopsTask()">Generate Table</button>
+
+        <div class="output" id="output6"></div>
+    </div>
+
+
+    <!-- TASK 7: ARRAYS -->
+
+    <div class="card">
+        <h2>Task 7: Arrays</h2>
+        <p>Enter course names separated by commas.</p>
+
+        <label>Enter Courses</label>
+        <textarea id="courseInput"
+            placeholder="Example: CSE, ECE, EEE, CIVIL"></textarea>
+
+        <button onclick="arraysTask()">Display Array</button>
+
+        <div class="output" id="output7"></div>
+    </div>
+
+
+    <!-- TASK 8: OBJECTS -->
+
+    <div class="card">
+        <h2>Task 8: Objects</h2>
+        <p>Enter your student details to create an object.</p>
+
+        <label>Student Name</label>
+        <input type="text" id="objectName"
+            placeholder="Enter student name">
+
+        <label>Roll Number</label>
+        <input type="text" id="rollNumber"
+            placeholder="Enter roll number">
+
+        <label>Department</label>
+        <input type="text" id="objectDepartment"
+            placeholder="Enter department">
+
+        <label>Year of Study</label>
+        <input type="number" id="studyYear"
+            placeholder="Enter year">
+
+        <label>CGPA</label>
+        <input type="number" id="cgpa"
+            placeholder="Enter CGPA" step="0.01">
+
+        <button onclick="objectsTask()">Create Student Object</button>
+
+        <div class="output" id="output8"></div>
+    </div>
+
+
+    <!-- MINI PROJECT -->
+
+    <div class="card">
+        <h2>Mini Project: Student Grade Calculator</h2>
+
+        <p>Enter marks in all five subjects.</p>
+
+        <label>Student Name</label>
+        <input type="text" id="gradeName"
+            placeholder="Enter student name">
+
+        <label>Subject 1 Marks</label>
+        <input type="number" id="mark1"
+            min="0" max="100" placeholder="Enter marks">
+
+        <label>Subject 2 Marks</label>
+        <input type="number" id="mark2"
+            min="0" max="100" placeholder="Enter marks">
+
+        <label>Subject 3 Marks</label>
+        <input type="number" id="mark3"
+            min="0" max="100" placeholder="Enter marks">
+
+        <label>Subject 4 Marks</label>
+        <input type="number" id="mark4"
+            min="0" max="100" placeholder="Enter marks">
+
+        <label>Subject 5 Marks</label>
+        <input type="number" id="mark5"
+            min="0" max="100" placeholder="Enter marks">
+
+        <button onclick="calculateGrade()">Calculate Result</button>
+
+        <div class="output" id="gradeOutput"></div>
+    </div>
+
+</div>
+
+<footer>
+    <h3>CampusConnect</h3>
+    <p>Learning JavaScript Through Practice</p>
+    <p>© 2026 CampusConnect</p>
+</footer>
+
+
+<script>
+
+// HELPER: READ INPUT
+
+function getValue(id) {
+    return document.getElementById(id).value.trim();
+}
+
+
+// TASK 1: VARIABLES
+
+function variablesTask() {
+
+    let name = getValue("studentName");
+    let department = getValue("department");
+    const college = getValue("college");
+
+    if (!name || !department || !college) {
+        showOutput("output1", "Please fill in all fields.");
+        return;
+    }
+
+    let output = "";
+
+    output += "Student Name: " + name + "\n";
+    output += "Department: " + department + "\n";
+    output += "College: " + college;
+
+    showOutput("output1", output);
+
+    console.log("TASK 1:", name, department, college);
+}
+
+
+// TASK 2: DATA TYPES
+
+function dataTypesTask() {
+
+    let value = getValue("dataValue");
+    let type = getValue("dataType");
+    let convertedValue;
+
+    if (!type) {
+        showOutput("output2", "Please select a data type.");
+        return;
+    }
+
+    if (type === "undefined") {
+        convertedValue = undefined;
+    } else if (type === "null") {
+        convertedValue = null;
+    } else if (type === "number") {
+        convertedValue = Number(value);
+    } else if (type === "boolean") {
+        if (value.toLowerCase() === "true") {
+            convertedValue = true;
+        } else if (value.toLowerCase() === "false") {
+            convertedValue = false;
+        } else {
+            showOutput("output2", 'Enter only "true" or "false".');
+            return;
+        }
+    } else {
+        convertedValue = value;
+    }
+
+    let output = "Value: " + String(convertedValue);
+    output += "\nData Type: " + typeof convertedValue;
+
+    if (convertedValue === null) {
+        output += "\nNote: null is a special value; typeof null returns object.";
+    }
+
+    showOutput("output2", output);
+
+    console.log("TASK 2:", convertedValue, typeof convertedValue);
+}
+
+
+// TASK 3: OPERATORS
+
+function operatorsTask() {
+
+    let a = getValue("numA");
+    let b = getValue("numB");
+
+    if (a === "" || b === "") {
+        showOutput("output3", "Please enter both numbers.");
+        return;
+    }
+
+    a = Number(a);
+    b = Number(b);
+
+    let output = "";
+
+    output += "Addition: " + (a + b) + "\n";
+    output += "Subtraction: " + (a - b) + "\n";
+    output += "Multiplication: " + (a * b) + "\n";
+
+    output += "Division: " +
+        (b === 0 ? "Cannot divide by zero" : a / b) + "\n";
+
+    output += "Modulus: " +
+        (b === 0 ? "Cannot calculate modulus by zero" : a % b) + "\n";
+
+    output += "Greater Than: " + (a > b) + "\n";
+    output += "Less Than: " + (a < b) + "\n";
+    output += "Equal: " + (a === b);
+
+    showOutput("output3", output);
+
+    console.log("TASK 3:", output);
+}
+
+
+// TASK 4: TYPE COERCION
+
+function coercionTask() {
+
+    let a = getValue("coerceA");
+    let b = getValue("coerceB");
+    let operation = getValue("coerceOperation");
+
+    if (!operation) {
+        showOutput("output4", "Please select an operation.");
+        return;
+    }
+
+    if (a === "" || b === "") {
+        showOutput("output4", "Please enter both values.");
+        return;
+    }
+
+    let result;
+
+    if (operation === "add") {
+        result = a + b;
+    } else if (operation === "subtract") {
+        result = a - b;
+    } else if (operation === "multiply") {
+        result = a * b;
+    } else if (operation === "divide") {
+        result = Number(b) === 0
+            ? "Cannot divide by zero"
+            : a / b;
+    } else if (operation === "equal") {
+        result = a == b;
+    } else if (operation === "strict") {
+        result = a === b;
+    }
+
+    let output = "First Value: " + a + "\n";
+    output += "Second Value: " + b + "\n";
+    output += "Operation: " + operation + "\n";
+    output += "Result: " + result + "\n";
+    output += "Result Type: " + typeof result;
+
+    showOutput("output4", output);
+
+    console.log("TASK 4:", result, typeof result);
+}
+
+
+// TASK 5: CONDITIONS
+
+function checkEvenOdd() {
+
+    let value = getValue("evenNumber");
+
+    if (value === "") {
+        showOutput("output5", "Please enter a number.");
+        return;
+    }
+
+    let number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        showOutput("output5", "Enter a valid number.");
+        return;
+    }
+
+    if (number % 2 === 0) {
+        showOutput("output5", number + " is an Even Number.");
+    } else {
+        showOutput("output5", number + " is an Odd Number.");
+    }
+}
+
+
+function findLargest() {
+
+    let a = getValue("largest1");
+    let b = getValue("largest2");
+    let c = getValue("largest3");
+
+    if (a === "" || b === "" || c === "") {
+        showOutput("largestOutput", "Enter all three numbers.");
+        return;
+    }
+
+    a = Number(a);
+    b = Number(b);
+    c = Number(c);
+
+    let largest = Math.max(a, b, c);
+
+    showOutput("largestOutput", "Largest Number: " + largest);
+}
+
+
+// TASK 6: LOOPS
+
+function loopsTask() {
+
+    let number = getValue("tableNumber");
+    let limit = getValue("tableLimit");
+
+    if (number === "" || limit === "") {
+        showOutput("output6", "Please enter both values.");
+        return;
+    }
+
+    number = Number(number);
+    limit = Number(limit);
+
+    if (!Number.isFinite(number) ||
+        !Number.isInteger(limit) ||
+        limit < 1 || limit > 100) {
+
+        showOutput("output6", "Enter a valid number and a limit from 1 to 100.");
+        return;
+    }
+
+    let output = "";
+
+    for (let i = 1; i <= limit; i++) {
+
+        output += number + " x " + i +
+            " = " + (number * i) + "\n";
+
+    }
+
+    showOutput("output6", output);
+
+    console.log("TASK 6:", output);
+}
+
+
+// TASK 7: ARRAYS
+
+function arraysTask() {
+
+    let input = getValue("courseInput");
+
+    if (!input) {
+        showOutput("output7", "Please enter course names.");
+        return;
+    }
+
+    let courses = input.split(",")
+        .map(course => course.trim())
+        .filter(course => course.length > 0);
+
+    if (courses.length === 0) {
+        showOutput("output7", "Please enter valid course names.");
+        return;
+    }
+
+    let output = "";
+
+    output += "Courses: " + courses.join(", ") + "\n";
+    output += "First Course: " + courses[0] + "\n";
+    output += "Last Course: " + courses[courses.length - 1] + "\n";
+    output += "Total Courses: " + courses.length + "\n";
+
+    courses.push("New Course");
+
+    output += "\nAfter push(): " + courses.join(", ") + "\n";
+
+    courses.pop();
+
+    output += "After pop(): " + courses.join(", ");
+
+    showOutput("output7", output);
+
+    console.log("TASK 7:", courses);
+}
+
+
+// TASK 8: OBJECTS
+
+function objectsTask() {
+
+    let name = getValue("objectName");
+    let roll = getValue("rollNumber");
+    let department = getValue("objectDepartment");
+    let year = getValue("studyYear");
+    let cgpa = getValue("cgpa");
+
+    if (!name || !roll || !department || year === "" || cgpa === "") {
+        showOutput("output8", "Please fill in all fields.");
+        return;
+    }
+
+    year = Number(year);
+    cgpa = Number(cgpa);
+
+    if (!Number.isInteger(year) || year < 1 || year > 4 ||
+        !Number.isFinite(cgpa) || cgpa < 0 || cgpa > 10) {
+
+        showOutput("output8", "Enter a valid study year (1-4) and CGPA (0-10).");
+        return;
+    }
+
+    let student = {
+        name: name,
+        rollNumber: roll,
+        department: department,
+        year: year,
+        cgpa: cgpa
+    };
+
+    let output = JSON.stringify(student, null, 4);
+
+    showOutput("output8", output);
+
+    console.log("TASK 8:", student);
+}
+
+
+// MINI PROJECT: GRADE CALCULATOR
+
+function calculateGrade() {
+
+    let name = getValue("gradeName");
+
+    let marks = [];
+
+    if (!name) {
+        showOutput("gradeOutput", "Please enter student name.");
+        return;
+    }
+
+    for (let i = 1; i <= 5; i++) {
+
+        let value = getValue("mark" + i);
+
+        if (value === "") {
+            showOutput("gradeOutput", "Please enter all five subject marks.");
+            return;
+        }
+
+        let mark = Number(value);
+
+        if (!Number.isFinite(mark) || mark < 0 || mark > 100) {
+            showOutput("gradeOutput", "Each mark must be between 0 and 100.");
+            return;
+        }
+
+        marks.push(mark);
+    }
+
+    let total = 0;
+
+    for (let i = 0; i < marks.length; i++) {
+        total += marks[i];
+    }
+
+    let average = total / marks.length;
+
+    let grade;
+
+    if (average >= 90) {
+        grade = "A";
+    } else if (average >= 75) {
+        grade = "B";
+    } else if (average >= 60) {
+        grade = "C";
+    } else if (average >= 40) {
+        grade = "D";
+    } else {
+        grade = "Fail";
+    }
+
+    let status = marks.every(mark => mark >= 40)
+        ? "Pass"
+        : "Fail";
+
+    let output = "";
+
+    output += "Student Name: " + name + "\n";
+    output += "Total Marks: " + total + " / 500\n";
+    output += "Average: " + average.toFixed(2) + "%\n";
+    output += "Grade: " + grade + "\n";
+    output += "Result: " + status;
+
+    showOutput("gradeOutput", output);
+
+    console.log("STUDENT RESULT:", output);
+}
+
+
+// COMMON OUTPUT FUNCTION
+
+function showOutput(id, message) {
+
+    document.getElementById(id).innerText = message;
+
+}
+
+console.log("CampusConnect Day 5 JavaScript Practice Ready!");
+
+</script>
+
+</body>
+</html>

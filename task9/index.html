@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Directory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <span class="tag"> JAVASCRIPT PRACTICE</span>
+            <h1>People Directory</h1>
+            <p>Find and explore user information easily.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome -->
+        <section class="welcome">
+            <div>
+                <h2>Welcome!</h2>
+                <p>Search users, explore their profiles and view their details.</p>
+            </div>
+
+            <button id="refreshButton" class="refresh-btn">
+                ↻ Refresh Users
+            </button>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-icon">👥</span>
+                <h2 id="totalUsers">0</h2>
+                <p>Total Users</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">🔎</span>
+                <h2 id="shownUsers">0</h2>
+                <p>Users Found</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">🌍</span>
+                <h2 id="totalCities">0</h2>
+                <p>Total Cities</p>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+
+            <div class="section-title">
+                <h2>Find Users</h2>
+                <p>Use the search box or city filter below.</p>
+            </div>
+
+            <div class="filters">
+
+                <div class="input-group search-group">
+                    <label for="searchInput">Search</label>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Name, email, username or company..."
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="cityFilter">Select City</label>
+                    <select id="cityFilter">
+                        <option value="all">All Cities</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="sortOrder">Sort By</label>
+                    <select id="sortOrder">
+                        <option value="default">Default Order</option>
+                        <option value="az">Name: A to Z</option>
+                        <option value="za">Name: Z to A</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button id="clearButton" class="clear-btn">
+                Clear Filters
+            </button>
+
+        </section>
+
+        <!-- Status Messages -->
+        <div id="loadingMessage" class="status-message" hidden>
+            <div class="spinner"></div>
+            <p>Loading user information...</p>
+        </div>
+
+        <div id="errorMessage" class="error-message" hidden>
+            <p id="errorText">Unable to load users.</p>
+            <button id="retryButton">Try Again</button>
+        </div>
+
+        <div id="dataMessage" class="data-message" hidden></div>
+
+        <!-- User List -->
+        <section class="users-section">
+
+            <div class="section-title">
+                <h2>All Users</h2>
+                <p id="resultText">Showing all users</p>
+            </div>
+
+            <div id="userContainer" class="user-grid"></div>
+
+        </section>
+
+    </main>
+
+    <!-- User Details Popup -->
+    <div id="detailsModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <button id="closeDetails" class="close-btn" aria-label="Close">
+                ×
+            </button>
+
+            <div class="modal-heading">
+                <div class="profile-icon">👤</div>
+                <div>
+                    <h2 id="detailName">User Details</h2>
+                    <p id="detailUsername"></p>
+                </div>
+            </div>
+
+            <div id="userDetails" class="details-list"></div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>People Directory</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

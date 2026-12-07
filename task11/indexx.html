@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartCart | Multi-Item Billing System</title>
+
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <h1>🛒 SmartCart</h1>
+                <p>Multi-Item Shopping and Billing System</p>
+            </div>
+
+            <span class="header-tag">Shopping Assistant</span>
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <h2>Welcome to SmartCart!</h2>
+            <p>Add multiple products and generate one combined shopping bill.</p>
+        </section>
+
+
+        <!-- ADD PRODUCT -->
+        <section class="card">
+
+            <h3>➕ Add a Product</h3>
+
+            <form id="productForm" class="product-form">
+
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input
+                        type="text"
+                        id="productName"
+                        placeholder="Example: Headphones"
+                        maxlength="60"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price (₹)</label>
+                    <input
+                        type="number"
+                        id="price"
+                        placeholder="Enter price"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input
+                        type="number"
+                        id="quantity"
+                        placeholder="Enter quantity"
+                        min="1"
+                        step="1"
+                        value="1"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    + Add to Cart
+                </button>
+
+            </form>
+
+            <p id="message" class="message" aria-live="polite">
+                Enter product details to begin shopping.
+            </p>
+
+        </section>
+
+
+        <!-- SHOPPING CART -->
+        <section class="card cart-card">
+
+            <div class="section-heading">
+                <h3>🛍️ Your Shopping Cart</h3>
+                <span id="itemCount">0 products</span>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Item Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cartBody">
+                        <tr>
+                            <td colspan="5" class="empty">
+                                Your shopping cart is empty.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- BILL SUMMARY -->
+        <section class="card bill-card">
+
+            <h3>🧾 Combined Bill Summary</h3>
+
+            <div class="form-group">
+                <label for="discount">Overall Discount (%)</label>
+                <input
+                    type="number"
+                    id="discount"
+                    value="10"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="gst">GST (%)</label>
+                <input
+                    type="number"
+                    id="gst"
+                    value="18"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                >
+            </div>
+
+            <div class="bill-row">
+                <span>Different Products</span>
+                <strong id="totalProducts">0</strong>
+            </div>
+
+            <div class="bill-row">
+                <span>Total Quantity</span>
+                <strong id="totalQuantity">0</strong>
+            </div>
+
+            <div class="bill-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0.00</strong>
+            </div>
+
+            <div class="bill-row discount">
+                <span>Discount</span>
+                <strong id="discountAmount">- ₹0.00</strong>
+            </div>
+
+            <div class="bill-row">
+                <span>Amount After Discount</span>
+                <strong id="afterDiscount">₹0.00</strong>
+            </div>
+
+            <div class="bill-row">
+                <span>GST</span>
+                <strong id="gstAmount">₹0.00</strong>
+            </div>
+
+            <div class="final-total">
+                <span>Final Payable Amount</span>
+                <h2 id="finalTotal">₹0.00</h2>
+            </div>
+
+            <div class="button-group">
+
+                <button id="clearBtn" class="secondary-btn" type="button">
+                    Clear Cart
+                </button>
+
+                <button id="printBtn" class="primary-btn" type="button">
+                    🖨️ Print Bill
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMULA -->
+        <section class="card info-card">
+
+            <h3>💡 Billing Calculation</h3>
+
+            <p>1. Item Total = Price × Quantity</p>
+
+            <p>2. Subtotal = Sum of all Item Totals</p>
+
+            <p>3. Discount = Subtotal × Discount Percentage / 100</p>
+
+            <p>4. Amount After Discount = Subtotal - Discount</p>
+
+            <p>5. GST = Amount After Discount × GST Percentage / 100</p>
+
+            <p>6. Final Amount = Amount After Discount + GST</p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>SmartCart | JavaScript Browser Debugging Practice</p>
+    </footer>
+
+
+    <script src="./scriptt.js"></script>
+
+</body>
+</html>

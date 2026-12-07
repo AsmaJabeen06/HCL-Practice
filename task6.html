@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6 - JavaScript Functions and Scope</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header p {
+    color: #dbeafe;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.task {
+    background: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.task h2 {
+    color: #1d4ed8;
+    margin-bottom: 5px;
+}
+
+.description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 6px 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    margin: 5px 5px 5px 0;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.secondary {
+    background: #475569;
+}
+
+.secondary:hover {
+    background: #334155;
+}
+
+.output {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 13px;
+    margin-top: 13px;
+    border-radius: 7px;
+    min-height: 42px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.counter {
+    font-size: 35px;
+    font-weight: bold;
+    color: #1d4ed8;
+    margin: 12px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #172554;
+    color: white;
+}
+
+@media(max-width:600px) {
+    .task {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Day 6 - JavaScript Practice</h1>
+    <p>Functions, Scope, Hoisting, Closures, this, call() and bind()</p>
+    <p>College Practice Dashboard</p>
+</header>
+
+<div class="container">
+
+<!-- TASK 1 -->
+<section class="task">
+    <h2>Task 1: Function Declaration - Simple Calculator</h2>
+    <p class="description">Perform basic arithmetic operations using a function declaration.</p>
+
+    <label>First Number</label>
+    <input type="number" id="num1" placeholder="Enter first number">
+
+    <label>Second Number</label>
+    <input type="number" id="num2" placeholder="Enter second number">
+
+    <label>Operation</label>
+    <select id="operation">
+        <option value="add">Addition (+)</option>
+        <option value="subtract">Subtraction (-)</option>
+        <option value="multiply">Multiplication (*)</option>
+        <option value="divide">Division (/)</option>
+    </select>
+
+    <button onclick="calculate()">Calculate</button>
+    <div class="output" id="out1">Result will appear here.</div>
+</section>
+
+<!-- TASK 2 -->
+<section class="task">
+    <h2>Task 2: Function Expression - Discount Calculator</h2>
+    <p class="description">Calculate the final product price after applying a discount.</p>
+
+    <label>Product Name</label>
+    <input type="text" id="productName" placeholder="Enter product name">
+
+    <label>Original Price (₹)</label>
+    <input type="number" id="price" placeholder="Enter price">
+
+    <label>Discount Percentage</label>
+    <input type="number" id="discount" placeholder="Enter discount percentage">
+
+    <button onclick="calculateDiscount()">Calculate Discount</button>
+    <div class="output" id="out2">Discount details will appear here.</div>
+</section>
+
+<!-- TASK 3 -->
+<section class="task">
+    <h2>Task 3: Arrow Function - Shopping Bill Calculator</h2>
+    <p class="description">Calculate the total shopping bill using an arrow function.</p>
+
+    <label>Item Name</label>
+    <input type="text" id="itemName" placeholder="Enter item name">
+
+    <label>Price per Item (₹)</label>
+    <input type="number" id="itemPrice" placeholder="Enter price">
+
+    <label>Quantity</label>
+    <input type="number" id="quantity" placeholder="Enter quantity">
+
+    <button onclick="calculateBill()">Generate Bill</button>
+    <div class="output" id="out3">Your bill will appear here.</div>
+</section>
+
+<!-- TASK 4 -->
+<section class="task">
+    <h2>Task 4: Scope Chain - College Student Profile</h2>
+    <p class="description">Understand global scope, function scope and block scope.</p>
+
+    <label>Student Name</label>
+    <input type="text" id="scopeName" placeholder="Enter student name">
+
+    <label>Department</label>
+    <select id="scopeDepartment">
+        <option value="">Select Department</option>
+        <option>CSE</option>
+        <option>CSE - AI & ML</option>
+        <option>CSE - CS</option>
+        <option>CSE - DS</option>
+        <option>ECE</option>
+        <option>EEE</option>
+        <option>MECH</option>
+        <option>CIVIL</option>
+    </select>
+
+    <label>Semester</label>
+    <input type="text" id="scopeSemester" placeholder="Example: 7th Semester">
+
+    <button onclick="showScope()">Show Student Profile</button>
+    <div class="output" id="out4">Student profile will appear here.</div>
+</section>
+
+<!-- TASK 5 -->
+<section class="task">
+    <h2>Task 5: Hoisting - Employee Attendance Checker</h2>
+    <p class="description">Understand function hoisting, var hoisting and let's temporal dead zone.</p>
+
+    <label>Employee Name</label>
+    <input type="text" id="employeeName" placeholder="Enter employee name">
+
+    <label>Total Working Days</label>
+    <input type="number" id="workingDays" placeholder="Enter total working days">
+
+    <label>Days Present</label>
+    <input type="number" id="presentDays" placeholder="Enter days present">
+
+    <button onclick="checkAttendance()">Check Attendance</button>
+    <div class="output" id="out5">Attendance report will appear here.</div>
+</section>
+
+<!-- TASK 6 -->
+<section class="task">
+    <h2>Task 6: Counter Closure - Student Activity Counter</h2>
+    <p class="description">Create a counter using a closure that remembers its variable.</p>
+
+    <div class="counter" id="counterValue">0</div>
+
+    <button onclick="incrementCounter()">Increment +</button>
+    <button onclick="decrementCounter()">Decrement -</button>
+    <button class="secondary" onclick="resetCounter()">Reset</button>
+
+    <div class="output" id="out6">Counter is ready.</div>
+</section>
+
+<!-- TASK 7 -->
+<section class="task">
+    <h2>Task 7: once() Closure - One-Time Assignment Submission</h2>
+    <p class="description">Allow a student to submit an assignment only once.</p>
+
+    <label>Student Name</label>
+    <input type="text" id="assignmentName" placeholder="Enter student name">
+
+    <label>Roll Number</label>
+    <input type="text" id="assignmentRoll" placeholder="Enter roll number">
+
+    <label>Assignment Title</label>
+    <input type="text" id="assignmentTitle" placeholder="Enter assignment title">
+
+    <button onclick="submitAssignment()">Submit Assignment</button>
+    <div class="output" id="out7">Assignment submission status will appear here.</div>
+</section>
+
+<!-- TASK 8 -->
+<section class="task">
+    <h2>Task 8: var vs let - Lab Viva Turn Notification System</h2>
+    <p class="description">
+        Notify students about their lab viva turns after a delay.
+        Compare the var loop problem with the let solution.
+    </p>
+
+    <label>Student Names (separate with commas)</label>
+    <textarea id="vivaNames" placeholder="Example: Ayesha, Rahul, Priya, Arjun"></textarea>
+
+    <label>Notification Delay (milliseconds)</label>
+    <input type="number" id="vivaDelay" value="1000" min="0">
+
+    <button onclick="showVivaVar()">Run with var</button>
+    <button onclick="showVivaLet()">Run with let</button>
+    <button class="secondary" onclick="clearViva()">Clear</button>
+
+    <div class="output" id="out8">Viva notifications will appear here.</div>
+</section>
+
+<!-- TASK 9 -->
+<section class="task">
+    <h2>Task 9: this, call() and bind() - Student Fee Receipt Generator</h2>
+    <p class="description">
+        Generate student fee receipts and understand how this, call()
+        and bind() access object properties.
+    </p>
+
+    <label>Student Name</label>
+    <input type="text" id="feeName" placeholder="Enter student name">
+
+    <label>Roll Number</label>
+    <input type="text" id="feeRoll" placeholder="Enter roll number">
+
+    <label>Course / Department</label>
+    <input type="text" id="feeCourse" placeholder="Example: CSE - Cyber Security">
+
+    <label>Total College Fee (₹)</label>
+    <input type="number" id="totalFee" placeholder="Enter total fee">
+
+    <label>Amount Paid (₹)</label>
+    <input type="number" id="paidFee" placeholder="Enter amount paid">
+
+    <button onclick="showFeeThis()">Generate using this</button>
+    <button onclick="showFeeCall()">Generate using call()</button>
+    <button onclick="showFeeBind()">Generate using bind()</button>
+
+    <div class="output" id="out9">Fee receipt will appear here.</div>
+</section>
+
+</div>
+
+<footer>
+    <p>Day 6 JavaScript Practice | Functions and Scope</p>
+</footer>
+
+<script>
+
+// TASK 1: FUNCTION DECLARATION
+
+function calculate() {
+    const a = document.getElementById("num1").value;
+    const b = document.getElementById("num2").value;
+    const operation = document.getElementById("operation").value;
+    const output = document.getElementById("out1");
+
+    if (a === "" || b === "") {
+        output.textContent = "Please enter both numbers.";
+        return;
+    }
+
+    const numA = Number(a);
+    const numB = Number(b);
+    let result;
+
+    if (operation === "add") {
+        result = numA + numB;
+    } else if (operation === "subtract") {
+        result = numA - numB;
+    } else if (operation === "multiply") {
+        result = numA * numB;
+    } else {
+        if (numB === 0) {
+            output.textContent = "Cannot divide by zero.";
+            return;
+        }
+        result = numA / numB;
+    }
+
+    output.textContent = "Result: " + result;
+}
+
+
+// TASK 2: FUNCTION EXPRESSION
+
+const discountCalculator = function(price, discount) {
+    return price - (price * discount / 100);
+};
+
+function calculateDiscount() {
+    const name = document.getElementById("productName").value.trim();
+    const priceText = document.getElementById("price").value;
+    const discountText = document.getElementById("discount").value;
+    const output = document.getElementById("out2");
+
+    if (!name || priceText === "" || discountText === "") {
+        output.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    const price = Number(priceText);
+    const discount = Number(discountText);
+
+    if (!Number.isFinite(price) || price < 0 ||
+        !Number.isFinite(discount) || discount < 0 || discount > 100) {
+        output.textContent = "Enter a valid price and discount between 0 and 100.";
+        return;
+    }
+
+    const finalPrice = discountCalculator(price, discount);
+
+    output.textContent =
+        "Product: " + name +
+        "\nOriginal Price: ₹" + price.toFixed(2) +
+        "\nDiscount: " + discount + "%" +
+        "\nAmount Saved: ₹" + (price - finalPrice).toFixed(2) +
+        "\nFinal Price: ₹" + finalPrice.toFixed(2);
+}
+
+
+// TASK 3: ARROW FUNCTION
+
+const shoppingBill = (price, quantity) => price * quantity;
+
+function calculateBill() {
+    const name = document.getElementById("itemName").value.trim();
+    const priceText = document.getElementById("itemPrice").value;
+    const quantityText = document.getElementById("quantity").value;
+    const output = document.getElementById("out3");
+
+    if (!name || priceText === "" || quantityText === "") {
+        output.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    const price = Number(priceText);
+    const quantity = Number(quantityText);
+
+    if (!Number.isFinite(price) || price < 0 ||
+        !Number.isInteger(quantity) || quantity <= 0) {
+        output.textContent = "Enter a valid price and positive whole-number quantity.";
+        return;
+    }
+
+    output.textContent =
+        "Item: " + name +
+        "\nPrice per Item: ₹" + price.toFixed(2) +
+        "\nQuantity: " + quantity +
+        "\nTotal Bill: ₹" + shoppingBill(price, quantity).toFixed(2);
+}
+
+
+// TASK 4: SCOPE CHAIN
+
+const collegeName = "Geethanjali College of Engineering and Technology";
+
+function showScope() {
+    const studentName = document.getElementById("scopeName").value.trim();
+    const department = document.getElementById("scopeDepartment").value;
+    const semester = document.getElementById("scopeSemester").value.trim();
+    const output = document.getElementById("out4");
+
+    if (!studentName || !department || !semester) {
+        output.textContent = "Please fill in all student details.";
+        return;
+    }
+
+    function displayProfile() {
+        let result = "";
+
+        {
+            const studentType = "College Student";
+
+            result =
+                "College: " + collegeName +
+                "\nStudent Name: " + studentName +
+                "\nDepartment: " + department +
+                "\nSemester: " + semester +
+                "\nStudent Type: " + studentType;
+        }
+
+        return result +
+            "\n\nScope Chain Demonstration:" +
+            "\n1. collegeName - Global scope" +
+            "\n2. studentName and department - Function scope" +
+            "\n3. studentType - Block scope";
+    }
+
+    output.textContent = displayProfile();
+}
+
+
+// TASK 5: HOISTING
+
+function checkAttendance() {
+    const name = document.getElementById("employeeName").value.trim();
+    const workingText = document.getElementById("workingDays").value;
+    const presentText = document.getElementById("presentDays").value;
+    const output = document.getElementById("out5");
+
+    if (!name || workingText === "" || presentText === "") {
+        output.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    const working = Number(workingText);
+    const present = Number(presentText);
+
+    if (!Number.isInteger(working) || !Number.isInteger(present) ||
+        working <= 0 || present < 0 || present > working) {
+        output.textContent = "Enter valid working days and present days.";
+        return;
+    }
+
+    const report = createAttendanceReport(name, working, present);
+
+    var earlyStatus = attendanceStatus;
+    var attendanceStatus = (present / working) * 100 >= 75
+        ? "Eligible" : "Not Eligible";
+
+    let letMessage;
+
+    try {
+        readBeforeLetInitialization();
+    } catch (error) {
+        letMessage = error.name +
+            ": let cannot be accessed before initialization.";
+    }
+
+    output.textContent =
+        report +
+        "\n\nHoisting Demonstration:" +
+        "\nvar before assignment: " + earlyStatus +
+        "\nvar after assignment: " + attendanceStatus +
+        "\nFunction declaration: Called successfully." +
+        "\nlet demonstration: " + letMessage;
+}
+
+function createAttendanceReport(employee, totalDays, presentDays) {
+    const percentage = (presentDays / totalDays) * 100;
+
+    return (
+        "Employee: " + employee +
+        "\nWorking Days: " + totalDays +
+        "\nDays Present: " + presentDays +
+        "\nAttendance: " + percentage.toFixed(2) + "%" +
+        "\nAttendance Status: " +
+        (percentage >= 75 ? "Eligible" : "Not Eligible")
+    );
+}
+
+function readBeforeLetInitialization() {
+    try {
+        return value;
+    } finally {
+        let value = "Initialized";
+    }
+}
+
+
+// TASK 6: COUNTER CLOSURE
+
+function createCounter() {
+    let count = 0;
+
+    return {
+        increment: function() {
+            return ++count;
+        },
+        decrement: function() {
+            return --count;
+        },
+        reset: function() {
+            count = 0;
+            return count;
+        },
+        getValue: function() {
+            return count;
+        }
+    };
+}
+
+const studentCounter = createCounter();
+
+function updateCounter(message) {
+    document.getElementById("counterValue").textContent =
+        studentCounter.getValue();
+
+    document.getElementById("out6").textContent = message;
+}
+
+function incrementCounter() {
+    studentCounter.increment();
+    updateCounter("Counter increased successfully.");
+}
+
+function decrementCounter() {
+    studentCounter.decrement();
+    updateCounter("Counter decreased successfully.");
+}
+
+function resetCounter() {
+    studentCounter.reset();
+    updateCounter("Counter has been reset.");
+}
+
+
+// TASK 7: ONCE() CLOSURE
+
+function once(fn) {
+    let alreadySubmitted = false;
+    let savedResult;
+
+    return function() {
+        if (alreadySubmitted) {
+            return "This assignment has already been submitted.\n\n" + savedResult;
+        }
+
+        savedResult = fn();
+        alreadySubmitted = true;
+
+        return savedResult;
+    };
+}
+
+const submitOnce = once(function() {
+    const name = document.getElementById("assignmentName").value.trim();
+    const roll = document.getElementById("assignmentRoll").value.trim();
+    const title = document.getElementById("assignmentTitle").value.trim();
+
+    return (
+        "Assignment submitted successfully!" +
+        "\nStudent Name: " + name +
+        "\nRoll Number: " + roll +
+        "\nAssignment: " + title +
+        "\nStatus: Submitted"
+    );
+});
+
+function submitAssignment() {
+    const name = document.getElementById("assignmentName").value.trim();
+    const roll = document.getElementById("assignmentRoll").value.trim();
+    const title = document.getElementById("assignmentTitle").value.trim();
+    const output = document.getElementById("out7");
+
+    if (!name || !roll || !title) {
+        output.textContent = "Please fill in all assignment details.";
+        return;
+    }
+
+    output.textContent = submitOnce();
+}
+
+
+// TASK 8: VAR VS LET - LAB VIVA NOTIFICATIONS
+
+let vivaTimers = [];
+
+function getVivaDetails() {
+    const names = document.getElementById("vivaNames").value
+        .split(",")
+        .map(name => name.trim())
+        .filter(name => name !== "");
+
+    const delayText = document.getElementById("vivaDelay").value;
+    const delay = Number(delayText);
+
+    if (names.length === 0) {
+        return { error: "Please enter at least one student name." };
+    }
+
+    if (delayText === "" || !Number.isInteger(delay) || delay < 0) {
+        return { error: "Please enter a valid delay in milliseconds." };
+    }
+
+    return { names, delay };
+}
+
+function clearVivaTimers() {
+    vivaTimers.forEach(timer => clearTimeout(timer));
+    vivaTimers = [];
+}
+
+function showVivaVar() {
+    clearVivaTimers();
+
+    const details = getVivaDetails();
+    const output = document.getElementById("out8");
+
+    if (details.error) {
+        output.textContent = details.error;
+        return;
+    }
+
+    const names = details.names;
+    const delay = details.delay;
+
+    output.textContent =
+        "Using var:\nThe notifications will show the same final index value.\n";
+
+    for (var i = 0; i < names.length; i++) {
+        const timer = setTimeout(function() {
+            output.textContent +=
+                "\nViva notification for: " + names[i];
+        }, delay * (i + 1));
+
+        vivaTimers.push(timer);
+    }
+}
+
+function showVivaLet() {
+    clearVivaTimers();
+
+    const details = getVivaDetails();
+    const output = document.getElementById("out8");
+
+    if (details.error) {
+        output.textContent = details.error;
+        return;
+    }
+
+    const names = details.names;
+    const delay = details.delay;
+
+    output.textContent =
+        "Using let:\nEach student receives the correct notification.\n";
+
+    for (let i = 0; i < names.length; i++) {
+        const timer = setTimeout(function() {
+            output.textContent +=
+                "\nViva notification for: " + names[i];
+        }, delay * (i + 1));
+
+        vivaTimers.push(timer);
+    }
+}
+
+function clearViva() {
+    clearVivaTimers();
+    document.getElementById("out8").textContent =
+        "Viva notifications cleared.";
+}
+
+
+// TASK 9: THIS, CALL() AND BIND()
+// STUDENT FEE RECEIPT GENERATOR
+
+function getFeeDetails() {
+    const name = document.getElementById("feeName").value.trim();
+    const roll = document.getElementById("feeRoll").value.trim();
+    const course = document.getElementById("feeCourse").value.trim();
+    const totalText = document.getElementById("totalFee").value;
+    const paidText = document.getElementById("paidFee").value;
+
+    const output = document.getElementById("out9");
+
+    if (!name || !roll || !course || totalText === "" || paidText === "") {
+        output.textContent = "Please fill in all fee details.";
+        return null;
+    }
+
+    const total = Number(totalText);
+    const paid = Number(paidText);
+
+    if (!Number.isFinite(total) || !Number.isFinite(paid) ||
+        total < 0 || paid < 0 || paid > total) {
+        output.textContent =
+            "Enter valid fee amounts. Paid fee cannot exceed total fee.";
+        return null;
+    }
+
+    return {
+        name: name,
+        roll: roll,
+        course: course,
+        total: total,
+        paid: paid,
+        balance: total - paid
+    };
+}
+
+function createFeeReceipt() {
+    const details = getFeeDetails();
+
+    if (!details) {
+        return null;
+    }
+
+    return {
+        ...details,
+
+        displayReceipt: function() {
+            return (
+                "STUDENT FEE RECEIPT" +
+                "\n------------------------" +
+                "\nStudent Name: " + this.name +
+                "\nRoll Number: " + this.roll +
+                "\nDepartment: " + this.course +
+                "\nTotal Fee: ₹" + this.total.toFixed(2) +
+                "\nAmount Paid: ₹" + this.paid.toFixed(2) +
+                "\nBalance Amount: ₹" + this.balance.toFixed(2) +
+                "\nPayment Status: " +
+                (this.balance === 0 ? "Fully Paid" : "Pending")
+            );
+        }
+    };
+}
+
+function showFeeThis() {
+    const receipt = createFeeReceipt();
+
+    if (!receipt) return;
+
+    document.getElementById("out9").textContent =
+        receipt.displayReceipt();
+}
+
+function showFeeCall() {
+    const receipt = createFeeReceipt();
+
+    if (!receipt) return;
+
+    const display = function() {
+        return (
+            "STUDENT FEE RECEIPT - call()" +
+            "\n------------------------" +
+            "\nStudent Name: " + this.name +
+            "\nRoll Number: " + this.roll +
+            "\nDepartment: " + this.course +
+            "\nTotal Fee: ₹" + this.total.toFixed(2) +
+            "\nAmount Paid: ₹" + this.paid.toFixed(2) +
+            "\nBalance Amount: ₹" + this.balance.toFixed(2) +
+            "\nPayment Status: " +
+            (this.balance === 0 ? "Fully Paid" : "Pending")
+        );
+    };
+
+    document.getElementById("out9").textContent =
+        display.call(receipt);
+}
+
+function showFeeBind() {
+    const receipt = createFeeReceipt();
+
+    if (!receipt) return;
+
+    const display = function() {
+        return (
+            "STUDENT FEE RECEIPT - bind()" +
+            "\n------------------------" +
+            "\nStudent Name: " + this.name +
+            "\nRoll Number: " + this.roll +
+            "\nDepartment: " + this.course +
+            "\nTotal Fee: ₹" + this.total.toFixed(2) +
+            "\nAmount Paid: ₹" + this.paid.toFixed(2) +
+            "\nBalance Amount: ₹" + this.balance.toFixed(2) +
+            "\nPayment Status: " +
+            (this.balance === 0 ? "Fully Paid" : "Pending")
+        );
+    };
+
+    const boundReceipt = display.bind(receipt);
+
+    document.getElementById("out9").textContent =
+        boundReceipt();
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Events</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #173b70;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px #0002;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .event-icon {
+            background: #dce8f7;
+            text-align: center;
+            padding: 30px;
+            font-size: 45px;
+        }
+
+        footer {
+            background: #173b70;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="home.html">
+            🎓 CampusConnect
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="home.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="events.html">Events</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="register.html">Register</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Heading -->
+<div class="container text-center py-5">
+    <h1 class="text-primary fw-bold">College Events</h1>
+    <p class="text-secondary">
+        Explore exciting events and showcase your talents!
+    </p>
+</div>
+
+<!-- Event Cards -->
+<div class="container pb-5">
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="event-card">
+                <div class="event-icon">💻</div>
+                <div class="p-4">
+                    <span class="badge bg-primary">Technical</span>
+                    <h4 class="mt-3">TechNova 2026</h4>
+                    <p>Technical competitions, coding contests and project exhibitions.</p>
+                    <p><strong>Date:</strong> 10 December 2026</p>
+                    <a href="register.html" class="btn btn-primary w-100">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="event-card">
+                <div class="event-icon">🤖</div>
+                <div class="p-4">
+                    <span class="badge bg-success">Hackathon</span>
+                    <h4 class="mt-3">National Hackathon</h4>
+                    <p>Develop innovative solutions to real-world problems.</p>
+                    <p><strong>Date:</strong> 18 December 2026</p>
+                    <a href="register.html" class="btn btn-primary w-100">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="event-card">
+                <div class="event-icon">🎤</div>
+                <div class="p-4">
+                    <span class="badge bg-warning text-dark">Cultural</span>
+                    <h4 class="mt-3">Fest 2027</h4>
+                    <p>Music, dance, arts and cultural performances.</p>
+                    <p><strong>Date:</strong> 05 January 2027</p>
+                    <a href="register.html" class="btn btn-primary w-100">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="event-card">
+                <div class="event-icon">🏆</div>
+                <div class="p-4">
+                    <span class="badge bg-danger">Sports</span>
+                    <h4 class="mt-3">Sports Meet</h4>
+                    <p>Cricket, football, badminton and athletics competitions.</p>
+                    <p><strong>Date:</strong> 12 January 2027</p>
+                    <a href="register.html" class="btn btn-primary w-100">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="event-card">
+                <div class="event-icon">📊</div>
+                <div class="p-4">
+                    <span class="badge bg-primary">Academic</span>
+                    <h4 class="mt-3">Project Expo</h4>
+                    <p>Present creative projects and innovative ideas.</p>
+                    <p><strong>Date:</strong> 20 January 2027</p>
+                    <a href="register.html" class="btn btn-primary w-100">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="event-card">
+                <div class="event-icon">🎨</div>
+                <div class="p-4">
+                    <span class="badge bg-warning text-dark">Creative</span>
+                    <h4 class="mt-3">Creative Arts Day</h4>
+                    <p>Photography, drawing and creative competitions.</p>
+                    <p><strong>Date:</strong> 25 January 2027</p>
+                    <a href="register.html" class="btn btn-primary w-100">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p class="mb-0">© 2026 CampusConnect. All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

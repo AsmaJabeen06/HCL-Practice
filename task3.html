@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | College Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f7fc;
+    color: #26354a;
+}
+
+/* Header */
+header {
+    background: #173b70;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo h1 {
+    font-size: 28px;
+}
+
+.logo p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Navigation */
+nav {
+    background: #24518c;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(120deg, #173b70, #3976bd);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero a {
+    display: inline-block;
+    background: white;
+    color: #173b70;
+    text-decoration: none;
+    padding: 12px 25px;
+    margin-top: 22px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.hero a:hover {
+    background: #ffd166;
+}
+
+/* Common Sections */
+.section {
+    padding: 45px 8%;
+}
+
+.section-title {
+    text-align: center;
+    color: #173b70;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    text-align: center;
+    color: #758196;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* About */
+.about {
+    background: white;
+    text-align: center;
+}
+
+.about p {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+    color: #5c687a;
+}
+
+/* Statistics */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.stat {
+    background: #eef4fc;
+    padding: 22px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat h3 {
+    color: #24518c;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.stat p {
+    font-size: 14px;
+}
+
+/* Departments */
+.department-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.department {
+    background: white;
+    padding: 23px 15px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #0000000c;
+    transition: 0.3s;
+}
+
+.department:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px #00000018;
+}
+
+.department .emoji {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.department h3 {
+    color: #173b70;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.department p {
+    color: #7a8799;
+    font-size: 13px;
+}
+
+/* Events and Notices */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.info-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.info-card h3 {
+    color: #173b70;
+    margin-bottom: 20px;
+}
+
+.event, .notice {
+    padding: 14px 0;
+    border-bottom: 1px solid #e5eaf1;
+    line-height: 1.6;
+}
+
+.event:last-child, .notice:last-child {
+    border-bottom: none;
+}
+
+.event strong, .notice strong {
+    color: #24518c;
+}
+
+.event small, .notice small {
+    display: block;
+    color: #8793a3;
+    margin-top: 5px;
+}
+
+/* Forms */
+.form-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 0 auto 35px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.form-container h3 {
+    text-align: center;
+    color: #173b70;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #8793a3;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin: 14px 0 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d4dce8;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, select:focus {
+    border-color: #24518c;
+    box-shadow: 0 0 4px #24518c55;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    background: #173b70;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2863a8;
+}
+
+.message {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.switch-text a {
+    color: #24518c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Footer */
+footer {
+    background: #173b70;
+    color: white;
+    padding: 30px 8%;
+    text-align: center;
+    line-height: 1.9;
+}
+
+footer a {
+    color: #ffd166;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media(max-width: 800px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .department-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .department-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .form-container {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <h1>🎓 CampusConnect</h1>
+        <p>Your College, Your Future, Your Success</p>
+    </div>
+    <div>
+        <p>Student Portal | Academic Year 2026-27</p>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#departments">Departments</a>
+    <a href="#events">Events</a>
+    <a href="#register">Register</a>
+    <a href="#login">Login</a>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <h2>Welcome to CampusConnect</h2>
+
+    <p>
+        Learn, Grow and Achieve Your Dreams With Us!<br>
+        Explore academic programs, college events and student opportunities.
+    </p>
+
+    <a href="#register">Join Our College</a>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section about" id="about">
+
+    <h2 class="section-title">About Our College</h2>
+
+    <p class="section-description">
+        Building Knowledge, Innovation and Excellence
+    </p>
+
+    <p>
+        CampusConnect is a student-friendly college information portal
+        designed to connect students, faculty and academic activities.
+        We focus on quality education, practical learning, technical skills
+        and career development. Our goal is to prepare students for a
+        successful future through innovation and excellence.
+    </p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3>8+</h3>
+            <p>Departments</p>
+        </div>
+
+        <div class="stat">
+            <h3>5000+</h3>
+            <p>Students</p>
+        </div>
+
+        <div class="stat">
+            <h3>200+</h3>
+            <p>Faculty Members</p>
+        </div>
+
+        <div class="stat">
+            <h3>50+</h3>
+            <p>Annual Events</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section class="section" id="departments">
+
+    <h2 class="section-title">Our Departments</h2>
+
+    <p class="section-description">
+        Choose your area of interest and build your future.
+    </p>
+
+    <div class="department-grid">
+
+        <div class="department">
+            <div class="emoji">💻</div>
+            <h3>CSE</h3>
+            <p>Computer Science Engineering</p>
+        </div>
+
+        <div class="department">
+            <div class="emoji">🤖</div>
+            <h3>CSE - AI & ML</h3>
+            <p>CSE - Artificial Intelligence and Machine Learning</p>
+        </div>
+
+        <div class="department">
+            <div class="emoji">🔐</div>
+            <h3>CSE - CS</h3>
+            <p>CSE - Cyber Security</p>
+        </div>
+
+        <div class="department">
+            <div class="emoji">📊</div>
+            <h3>CSE - DS</h3>
+            <p>CSE - Data Science</p>
+        </div>
+
+        <div class="department">
+            <div class="emoji">📡</div>
+            <h3>ECE</h3>
+            <p>Electronics and Communication Engineering</p>
+        </div>
+
+        <div class="department">
+            <div class="emoji">⚡</div>
+            <h3>EEE</h3>
+            <p>Electrical and Electronics Engineering</p>
+        </div>
+
+        <div class="department">
+            <div class="emoji">⚙️</div>
+            <h3>MECH</h3>
+            <p>Mechanical Engineering</p>
+        </div>
+
+        <div class="department">
+            <div class="emoji">🏗️</div>
+            <h3>CIVIL</h3>
+            <p>Civil Engineering</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EVENTS AND NOTICES -->
+<section class="section" id="events">
+
+    <h2 class="section-title">Campus Activities</h2>
+
+    <p class="section-description">
+        Stay updated with the latest college events and announcements.
+    </p>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+
+            <h3>📅 Upcoming Events</h3>
+
+            <div class="event">
+                <strong>Technical Fest - TechNova 2026</strong>
+                <p>Technical competitions, project exhibitions and coding contests.</p>
+                <small>10 December 2026</small>
+            </div>
+
+            <div class="event">
+                <strong>National Hackathon</strong>
+                <p>Build innovative solutions to real-world problems.</p>
+                <small>18 December 2026</small>
+            </div>
+
+            <div class="event">
+                <strong>Cultural Fest - Utsav</strong>
+                <p>Music, dance, arts and student performances.</p>
+                <small>05 January 2027</small>
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>📢 Notice Board</h3>
+
+            <div class="notice">
+                <strong>Semester Registration</strong>
+                <p>Students should complete semester registration before the deadline.</p>
+                <small>Announcement: 25 November 2026</small>
+            </div>
+
+            <div class="notice">
+                <strong>Placement Training</strong>
+                <p>Technical and aptitude training sessions begin next week.</p>
+                <small>Announcement: 27 November 2026</small>
+            </div>
+
+            <div class="notice">
+                <strong>Library Timings</strong>
+                <p>Library services are available from 9 AM to 5 PM on working days.</p>
+                <small>Announcement: 28 November 2026</small>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section class="section" id="register">
+
+    <div class="form-container">
+
+        <h3>Student Registration</h3>
+        <p class="subtitle">Create your CampusConnect account</p>
+
+        <form id="registerForm">
+
+            <label>Full Name</label>
+            <input type="text" id="regName"
+                   placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="regEmail"
+                   placeholder="example@gmail.com" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="regPhone"
+                   placeholder="Enter 10-digit mobile number"
+                   pattern="[0-9]{10}" required>
+
+            <label>Department</label>
+            <select id="regCourse" required>
+                <option value="">Select your department</option>
+                <option>CSE</option>
+                <option>CSE - AI & ML</option>
+                <option>CSE - CS</option>
+                <option>CSE - DS</option>
+                <option>ECE</option>
+                <option>EEE</option>
+                <option>MECH</option>
+                <option>CIVIL</option>
+            </select>
+
+            <label>Year of Study</label>
+            <select id="regYear" required>
+                <option value="">Select your year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+            </select>
+
+            <label>Password</label>
+            <input type="password" id="regPassword"
+                   placeholder="Create password (minimum 6 characters)"
+                   minlength="6" required>
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   placeholder="Re-enter your password" required>
+
+            <button type="submit">Create Account</button>
+
+            <p class="message" id="regMessage"></p>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#login">Login here</a>
+            </p>
+
+        </form>
+    </div>
+
+</section>
+
+<!-- LOGIN FORM -->
+<section class="section" id="login">
+
+    <div class="form-container">
+
+        <h3>Student Login</h3>
+        <p class="subtitle">Welcome back! Login to your account</p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter your registered email" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login to Account</button>
+
+            <p class="message" id="loginMessage"></p>
+
+            <p class="switch-text">
+                New student?
+                <a href="#register">Register here</a>
+            </p>
+
+        </form>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <h2>🎓 CampusConnect</h2>
+
+    <p>Connecting Students, Creating Opportunities.</p>
+
+    <p>Email: support@campusconnect.com</p>
+
+    <p>Phone: +91 98765 43210</p>
+
+    <p>© 2026 CampusConnect. All Rights Reserved.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// STUDENT REGISTRATION
+document.getElementById("registerForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("regName").value.trim();
+    let email = document.getElementById("regEmail").value.trim().toLowerCase();
+    let phone = document.getElementById("regPhone").value.trim();
+    let course = document.getElementById("regCourse").value;
+    let year = document.getElementById("regYear").value;
+    let password = document.getElementById("regPassword").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    let message = document.getElementById("regMessage");
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        message.style.color = "red";
+        message.innerText = "Please enter a valid 10-digit phone number!";
+        return;
+    }
+
+    if (password.length < 6) {
+        message.style.color = "red";
+        message.innerText = "Password must contain at least 6 characters!";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.style.color = "red";
+        message.innerText = "Passwords do not match!";
+        return;
+    }
+
+    if (localStorage.getItem("student_" + email)) {
+        message.style.color = "red";
+        message.innerText = "This email is already registered!";
+        return;
+    }
+
+    let student = {
+        name: name,
+        email: email,
+        phone: phone,
+        course: course,
+        year: year,
+        password: password
+    };
+
+    localStorage.setItem("student_" + email, JSON.stringify(student));
+
+    message.style.color = "green";
+    message.innerText = "Registration successful! Please login below.";
+
+    document.getElementById("registerForm").reset();
+
+});
+
+
+// STUDENT LOGIN
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    let password = document.getElementById("loginPassword").value;
+
+    let message = document.getElementById("loginMessage");
+
+    let storedStudent = localStorage.getItem("student_" + email);
+
+    if (storedStudent === null) {
+        message.style.color = "red";
+        message.innerText = "Account not found! Please register first.";
+        return;
+    }
+
+    let student = JSON.parse(storedStudent);
+
+    if (student.password === password) {
+
+        message.style.color = "green";
+        message.innerText = "Welcome " + student.name +
+            "! Login successful. Department: " + student.course;
+
+        document.getElementById("loginForm").reset();
+
+    } else {
+
+        message.style.color = "red";
+        message.innerText = "Incorrect password! Please try again.";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
