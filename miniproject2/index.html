@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Booking</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f3f6fb;
+      color: #263449;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #176b87;
+      color: white;
+      padding: 25px 6%;
+    }
+
+    header h1 {
+      font-size: clamp(22px, 3vw, 30px);
+      margin-bottom: 7px;
+    }
+
+    header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .container {
+      width: min(100% - 32px, 1000px);
+      margin: 30px auto;
+    }
+
+    .card {
+      background: white;
+      padding: clamp(20px, 4vw, 32px);
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin-bottom: 8px;
+      color: #176b87;
+    }
+
+    .subtitle {
+      color: #718096;
+      font-size: 14px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #39485c;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d6deea;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+      color: #263449;
+      outline: none;
+      min-height: 46px;
+    }
+
+    input:focus, select:focus {
+      border-color: #176b87;
+      box-shadow: 0 0 0 3px rgba(23,107,135,0.1);
+    }
+
+    .schedule {
+      margin-top: 26px;
+    }
+
+    .schedule h3 {
+      font-size: 17px;
+      margin-bottom: 14px;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .day {
+      border: 1px solid #dce4ed;
+      background: #f8fafc;
+      border-radius: 9px;
+      padding: 12px 5px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .day strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .day span {
+      font-size: 12px;
+      color: #718096;
+      overflow-wrap: anywhere;
+    }
+
+    .day.holiday {
+      background: #fff1f1;
+      border-color: #f2cccc;
+    }
+
+    .day.holiday span {
+      color: #c03939;
+      font-weight: 600;
+    }
+
+    .day.available {
+      background: #eef9f4;
+      border-color: #c6e9d8;
+    }
+
+    .day.available span {
+      color: #24784e;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #718096;
+      line-height: 1.5;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      background: #176b87;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #10546c;
+    }
+
+    button:disabled {
+      background: #8baab5;
+      cursor: not-allowed;
+    }
+
+    #result {
+      display: none;
+    }
+
+    .result-box {
+      border: 1px solid #cde8d8;
+      background: #f0faf4;
+      border-radius: 10px;
+      padding: 20px;
+      line-height: 1.8;
+    }
+
+    .result-box.error {
+      border-color: #f0caca;
+      background: #fff5f5;
+    }
+
+    .status {
+      display: inline-block;
+      background: #d8f3e2;
+      color: #24784e;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .error .status {
+      background: #f9dddd;
+      color: #b83232;
+    }
+
+    .details {
+      color: #526174;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .new-booking {
+      background: #eaf2f7;
+      color: #176b87;
+      margin-top: 15px;
+    }
+
+    .new-booking:hover {
+      background: #d8e8f0;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 22px 20px;
+      }
+
+      .container {
+        width: calc(100% - 24px);
+        margin: 18px auto;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .week-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card {
+        padding: 20px 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .week-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Appointment Booking</h1>
+    <p>Book your doctor appointment quickly and easily.</p>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>Book an appointment</h2>
+
+      <p class="subtitle">
+        Enter your details and select an available date and time.
+      </p>
+
+      <form id="appointmentForm" autocomplete="off">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="patientName">Patient name</label>
+            <input
+              type="text"
+              id="patientName"
+              placeholder="Enter patient name"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input
+              type="tel"
+              id="phone"
+              placeholder="Enter 10-digit phone number"
+              inputmode="numeric"
+              maxlength="10"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <div class="field full">
+            <label for="doctor">Select doctor</label>
+            <select id="doctor" required>
+              <option value="">Choose a doctor</option>
+              <option value="Dr. Anjali Rao (Cardiology)">
+                Dr. Anjali Rao (Cardiology)
+              </option>
+              <option value="Dr. Rahul Sharma (General Medicine)">
+                Dr. Rahul Sharma (General Medicine)
+              </option>
+              <option value="Dr. Priya Reddy (Dermatology)">
+                Dr. Priya Reddy (Dermatology)
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="date">Available date</label>
+            <select id="date" required>
+              <option value="">Choose a date</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="time">Available time (30 minutes)</label>
+            <select id="time" required>
+              <option value="">Choose a time</option>
+              <option value="10:00 AM - 10:30 AM">10:00 AM - 10:30 AM</option>
+              <option value="11:00 AM - 11:30 AM">11:00 AM - 11:30 AM</option>
+              <option value="12:00 PM - 12:30 PM">12:00 PM - 12:30 PM</option>
+              <option value="02:00 PM - 02:30 PM">02:00 PM - 02:30 PM</option>
+              <option value="03:00 PM - 03:30 PM">03:00 PM - 03:30 PM</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="schedule">
+          <h3>Weekly availability</h3>
+
+          <div class="week-grid" id="weekGrid"></div>
+
+          <p class="note">
+            <strong>Note:</strong> Sunday is a holiday.
+            Appointments are available Monday to Saturday,
+            subject to slot availability.
+          </p>
+        </div>
+
+        <button type="submit" id="bookButton">
+          Book appointment
+        </button>
+
+      </form>
+    </section>
+
+    <section class="card" id="result">
+      <h2>Booking status</h2>
+
+      <div class="result-box" id="resultBox"></div>
+
+      <button type="button" class="new-booking" id="newBooking">
+        Book another appointment
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("appointmentForm");
+    const dateSelect = document.getElementById("date");
+    const timeSelect = document.getElementById("time");
+    const weekGrid = document.getElementById("weekGrid");
+    const result = document.getElementById("result");
+    const resultBox = document.getElementById("resultBox");
+    const bookButton = document.getElementById("bookButton");
+
+    const dayNames = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ];
+
+    // Format date for display and backend.
+    function formatDate(date) {
+      return date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    // Generate the current Sunday-to-Saturday week.
+    function createWeeklySchedule() {
+      dateSelect.innerHTML =
+        '<option value="">Choose a date</option>';
+
+      weekGrid.innerHTML = "";
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const sunday = new Date(today);
+      sunday.setDate(today.getDate() - today.getDay());
+
+      for (let i = 0; i < 7; i++) {
+        const currentDate = new Date(sunday);
+        currentDate.setDate(sunday.getDate() + i);
+
+        const dayName = dayNames[currentDate.getDay()];
+        const dateText = formatDate(currentDate);
+
+        const dayCard = document.createElement("div");
+        dayCard.className = "day";
+
+        const dayTitle = document.createElement("strong");
+        dayTitle.textContent = dayName;
+
+        const dayInfo = document.createElement("span");
+
+        if (currentDate.getDay() === 0) {
+          dayCard.classList.add("holiday");
+          dayInfo.textContent = "Holiday";
+        } else {
+          dayCard.classList.add("available");
+
+          if (currentDate < today) {
+            dayInfo.textContent = "Past";
+          } else {
+            dayInfo.textContent = "Available";
+
+            const option = document.createElement("option");
+            option.value = dateText;
+            option.textContent = dayName + " - " + dateText;
+
+            dateSelect.appendChild(option);
+          }
+        }
+
+        dayCard.appendChild(dayTitle);
+        dayCard.appendChild(dayInfo);
+
+        weekGrid.appendChild(dayCard);
+      }
+    }
+
+    // Display booking response.
+    function showResult(success, message, details = "") {
+      result.style.display = "block";
+
+      resultBox.className = success
+        ? "result-box"
+        : "result-box error";
+
+      const status = document.createElement("div");
+      status.className = "status";
+
+      status.textContent = success
+        ? "201 Created"
+        : "Booking failed";
+
+      const heading = document.createElement("h3");
+      heading.textContent = message;
+
+      const detailText = document.createElement("p");
+      detailText.className = "details";
+      detailText.textContent = details;
+
+      resultBox.replaceChildren(
+        status,
+        heading,
+        detailText
+      );
+
+      result.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    // Submit appointment.
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const patientName =
+        document.getElementById("patientName").value.trim();
+
+      const phone =
+        document.getElementById("phone").value.trim();
+
+      const doctor =
+        document.getElementById("doctor").value;
+
+      const date = dateSelect.value;
+      const time = timeSelect.value;
+
+      if (!/^[0-9]{10}$/.test(phone)) {
+        showResult(
+          false,
+          "Invalid phone number",
+          "Please enter a valid 10-digit phone number."
+        );
+        return;
+      }
+
+      if (!patientName || !doctor || !date || !time) {
+        showResult(
+          false,
+          "Missing details",
+          "Please complete all fields before booking."
+        );
+        return;
+      }
+
+      bookButton.disabled = true;
+      bookButton.textContent = "Booking...";
+
+      try {
+        const response = await fetch("/appointments", {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            patientName,
+            phone,
+            doctor,
+            date,
+            time
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.status === 201) {
+          const appointment = data.appointment;
+
+          showResult(
+            true,
+            "Appointment booked successfully!",
+            "Appointment ID: " + appointment.id +
+            " | Patient: " + appointment.patientName +
+            " | Doctor: " + appointment.doctor +
+            " | Date: " + appointment.date +
+            " | Time: " + appointment.time
+          );
+
+          form.reset();
+
+        } else {
+          showResult(
+            false,
+            "Unable to book appointment",
+            data.message || "Please try another available slot."
+          );
+        }
+
+      } catch (error) {
+        showResult(
+          false,
+          "Server connection error",
+          "Please check that the Node.js server is running."
+        );
+
+      } finally {
+        bookButton.disabled = false;
+        bookButton.textContent = "Book appointment";
+      }
+    });
+
+    // Reset form for another booking.
+    document.getElementById("newBooking").addEventListener(
+      "click",
+      function() {
+        form.reset();
+        result.style.display = "none";
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      }
+    );
+
+    // Initialize page.
+    form.reset();
+    createWeeklySchedule();
+
+  </script>
+
+</body>
+</html>

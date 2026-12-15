@@ -1,664 +1,455 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Day 5 - JavaScript Practice Console</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Student Portal</title>
 
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
-    padding: 20px;
-}
+        body {
+            background: #f4f6fb;
+            color: #333;
+        }
 
-.container {
-    max-width: 1050px;
-    margin: auto;
-}
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #283c86, #45a5e8);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
 
-header {
-    background: #172554;
-    color: white;
-    text-align: center;
-    padding: 28px;
-    border-radius: 12px;
-    margin-bottom: 22px;
-}
+        header h1 {
+            font-size: 36px;
+        }
 
-header p {
-    margin-top: 10px;
-    color: #dbeafe;
-}
+        header p {
+            margin-top: 8px;
+        }
 
-.task {
-    background: white;
-    padding: 22px;
-    margin-bottom: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000012;
-}
+        /* NAVBAR */
+        nav {
+            background: #172554;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 17px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
 
-h2 {
-    color: #1d4ed8;
-    margin-bottom: 15px;
-    font-size: 21px;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
 
-.description {
-    color: #64748b;
-    margin-bottom: 12px;
-    font-size: 14px;
-}
+        nav a:hover {
+            color: #60d5ff;
+        }
 
-label {
-    display: block;
-    font-weight: bold;
-    margin: 13px 0 6px;
-}
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 75px 20px;
+            background: linear-gradient(135deg, #e0eaff, #f0e7ff);
+        }
 
-input {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 15px;
-}
+        .hero h2 {
+            color: #283c86;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
 
-button {
-    background: #2563eb;
-    color: white;
-    padding: 11px 17px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 12px;
-    margin-right: 6px;
-}
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
 
-button:hover {
-    background: #1e40af;
-}
+        .btn {
+            background: #3549a1;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
 
-.output {
-    background: #eff6ff;
-    border-left: 4px solid #2563eb;
-    padding: 14px;
-    margin-top: 14px;
-    border-radius: 5px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    min-height: 40px;
-    line-height: 1.7;
-}
+        .btn:hover {
+            background: #172554;
+        }
 
-.console {
-    background: #111827;
-    color: #86efac;
-    padding: 22px;
-    border-radius: 10px;
-    margin-top: 25px;
-}
+        /* SECTIONS */
+        section {
+            padding: 45px 8%;
+        }
 
-.console h2 {
-    color: white;
-}
+        .section-title {
+            text-align: center;
+            color: #283c86;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
 
-.console p {
-    color: #cbd5e1;
-    margin-bottom: 12px;
-}
+        .about {
+            text-align: center;
+            line-height: 1.8;
+            max-width: 850px;
+            margin: auto;
+        }
 
-#consoleOutput {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    max-height: 400px;
-    overflow-y: auto;
-    font-family: Consolas, monospace;
-    line-height: 1.7;
-}
+        /* EVENTS */
+        .event-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
 
-.clear {
-    background: #64748b;
-}
+        .event-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px #00000012;
+            transition: 0.3s;
+        }
 
-.clear:hover {
-    background: #475569;
-}
+        .event-card:hover {
+            transform: translateY(-7px);
+        }
 
-.hint {
-    color: #64748b;
-    font-size: 13px;
-    margin-top: 5px;
-}
+        .event-card h3 {
+            color: #3549a1;
+            margin: 12px 0;
+        }
 
-footer {
-    text-align: center;
-    padding: 22px;
-    color: #64748b;
-}
-</style>
+        .event-icon {
+            font-size: 40px;
+        }
+
+        /* FORM SECTIONS */
+        .form-section {
+            background: #eaf0ff;
+        }
+
+        form {
+            background: white;
+            max-width: 520px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #00000015;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 14px 0 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3549a1;
+            box-shadow: 0 0 4px #8798ef;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .form-buttons button {
+            flex: 1;
+        }
+
+        .reset-btn {
+            background: #64748b;
+        }
+
+        .form-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .form-link a {
+            color: #3549a1;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* NOTICE */
+        aside {
+            background: white;
+            text-align: center;
+            padding: 25px;
+            margin: 35px 8%;
+            border-left: 5px solid #3549a1;
+            border-radius: 6px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            .hero h2 {
+                font-size: 27px;
+            }
+
+            .event-container {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            form {
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="container">
+    <!-- HEADER -->
+    <header>
+        <h1>🎓 CampusConnect</h1>
+        <p>Connect | Learn | Grow Together</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#events">Events</a>
+        <a href="#register">Register</a>
+        <a href="#login">Login</a>
+    </nav>
+
+    <main>
+
+        <!-- HOME -->
+        <section class="hero" id="home">
+            <h2>Welcome to CampusConnect!</h2>
+
+            <p>
+                Your Gateway to Learning, Innovation
+                and Student Community.
+            </p>
+
+            <a href="#register" class="btn">Register Now</a>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <h2 class="section-title">About Us</h2>
+
+            <div class="about">
+                <p>
+                    CampusConnect is a student-friendly platform
+                    designed to connect students with exciting
+                    college activities and opportunities.
+
+                    We encourage students to develop skills,
+                    share knowledge, participate in events
+                    and build their future.
+                </p>
+            </div>
+        </section>
+
+        <!-- EVENTS -->
+        <section id="events">
+            <h2 class="section-title">Our Upcoming Events</h2>
+
+            <div class="event-container">
+
+                <article class="event-card">
+                    <div class="event-icon">💻</div>
+                    <h3>Technical Fest</h3>
+                    <p>
+                        Participate in coding competitions,
+                        hackathons and technical workshops.
+                    </p>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-icon">🎭</div>
+                    <h3>Cultural Fest</h3>
+                    <p>
+                        Show your talent through music,
+                        dance and cultural programs.
+                    </p>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-icon">🚀</div>
+                    <h3>Workshops</h3>
+                    <p>
+                        Learn new technologies and
+                        improve your technical skills.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- REGISTRATION -->
+        <section class="form-section" id="register">
+
+            <h2 class="section-title">Student Registration</h2>
+
+            <form>
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                    placeholder="Enter your full name"
+                    minlength="3" maxlength="30" required>
+
+                <label for="reg-email">Email Address</label>
+                <input type="email" id="reg-email" name="email"
+                    placeholder="Enter your email" required>
+
+                <label for="reg-password">Password</label>
+                <input type="password" id="reg-password"
+                    name="password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8" required>
 
-<header>
-    <h1>JavaScript Practice Console</h1>
-    <p>Day 5 | JavaScript Language Basics</p>
-    <p>Interactive Practice | Real-Time Output</p>
-</header>
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone"
+                    placeholder="Enter 10 digit number"
+                    pattern="[0-9]{10}" required>
 
+                <label for="course">Select Course / Branch</label>
+                <select id="course" name="course" required>
 
-<!-- TASK 1 -->
-<section class="task">
-<h2>Task 1: Variables</h2>
-<p class="description">Practice var, let and const.</p>
+                    <option value="">Choose your course</option>
+                    <option value="CSE">CSE</option>
+                    <option value="CSE-AIML">CSE - AI & ML</option>
+                    <option value="CSE-CS">CSE - CS</option>
+                    <option value="CSE-DS">CSE - DS</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="MECH">MECH</option>
+                    <option value="CIVIL">CIVIL</option>
 
-<label>Enter your name:</label>
-<input type="text" id="nameInput" placeholder="Enter your name">
+                </select>
 
-<label>Enter your age:</label>
-<input type="number" id="ageInput" placeholder="Enter your age">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
 
-<label>Enter your college name:</label>
-<input type="text" id="collegeInput" placeholder="Enter college name">
+                <div class="form-buttons">
 
-<button onclick="task1()">Run Task 1</button>
+                    <button type="submit" class="btn">
+                        Register
+                    </button>
 
-<div class="output" id="output1">Output will appear here.</div>
-</section>
+                    <button type="reset" class="btn reset-btn">
+                        Reset
+                    </button>
 
+                </div>
 
-<!-- TASK 2 -->
-<section class="task">
-<h2>Task 2: Data Types</h2>
-<p class="description">Enter any value and automatically detect its data type.</p>
+                <p class="form-link">
+                    Already have an account?
+                    <a href="#login">Login Here</a>
+                </p>
 
-<label>Enter any value:</label>
-<input type="text" id="typeInput"
-placeholder="Example: 25, Hello, true, null">
+            </form>
+        </section>
 
-<button onclick="task2()">Detect Data Type</button>
+        <!-- LOGIN -->
+        <section id="login">
 
-<div class="output" id="output2">Output will appear here.</div>
-</section>
+            <h2 class="section-title">Student Login</h2>
 
+            <form>
 
-<!-- TASK 3 -->
-<section class="task">
-<h2>Task 3: Arithmetic Operators</h2>
-<p class="description">Practice addition, subtraction, multiplication, division and remainder.</p>
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email"
+                    name="email"
+                    placeholder="Enter your registered email"
+                    required>
 
-<label>Enter first number:</label>
-<input type="number" id="num1" placeholder="First number">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required>
 
-<label>Enter second number:</label>
-<input type="number" id="num2" placeholder="Second number">
+                <div class="form-buttons">
 
-<button onclick="task3()">Calculate</button>
+                    <button type="submit" class="btn">
+                        Login
+                    </button>
 
-<div class="output" id="output3">Output will appear here.</div>
-</section>
+                    <button type="reset" class="btn reset-btn">
+                        Clear
+                    </button>
 
+                </div>
 
-<!-- TASK 4 -->
-<section class="task">
-<h2>Task 4: Comparison and Logical Operators</h2>
+                <p class="form-link">
+                    Don't have an account?
+                    <a href="#register">Register Here</a>
+                </p>
 
-<label>Enter first number:</label>
-<input type="number" id="compare1" placeholder="First number">
+            </form>
 
-<label>Enter second number:</label>
-<input type="number" id="compare2" placeholder="Second number">
+        </section>
 
-<button onclick="task4()">Check Operators</button>
+        <!-- NOTICE BOARD -->
+        <aside>
+            <h3>📢 Notice Board</h3>
+            <p>
+                Registration is now open for upcoming
+                college events. Join us today!
+            </p>
+        </aside>
 
-<div class="output" id="output4">Output will appear here.</div>
-</section>
+    </main>
 
-
-<!-- TASK 5 -->
-<section class="task">
-<h2>Task 5: Even or Odd</h2>
-
-<label>Enter a number:</label>
-<input type="number" id="evenOddNumber" placeholder="Enter a number">
-
-<button onclick="task5()">Check Even or Odd</button>
-
-<div class="output" id="output5">Output will appear here.</div>
-</section>
-
-
-<!-- TASK 6 -->
-<section class="task">
-<h2>Task 6: Find the Largest of Three Numbers</h2>
-
-<label>Enter first number:</label>
-<input type="number" id="largest1" placeholder="First number">
-
-<label>Enter second number:</label>
-<input type="number" id="largest2" placeholder="Second number">
-
-<label>Enter third number:</label>
-<input type="number" id="largest3" placeholder="Third number">
-
-<button onclick="task6()">Find Largest Number</button>
-
-<div class="output" id="output6">Output will appear here.</div>
-</section>
-
-
-<!-- TASK 7 -->
-<section class="task">
-<h2>Task 7: Multiplication Tables</h2>
-
-<p class="description">
-<br>
-</p>
-
-<label>Enter table number:</label>
-<input type="number" id="tableNumber" placeholder="Example: 4">
-
-<label>Enter multiplication limit:</label>
-<input type="number" id="tableLimit" placeholder="Example: 20">
-
-<button onclick="task7()">Generate Multiplication Table</button>
-
-<div class="output" id="output7">Output will appear here.</div>
-</section>
-
-
-<!-- TASK 8 -->
-<section class="task">
-<h2>Task 8: Array Operations</h2>
-
-<p class="description">
-Enter numbers separated by commas. The program will create an array and calculate its values.
-</p>
-
-<label>Enter numbers separated by commas:</label>
-<input type="text" id="arrayInput"
-placeholder="Example: 10, 20, 30, 40, 50">
-
-<button onclick="task8()">Run Array Operations</button>
-
-<div class="output" id="output8">Output will appear here.</div>
-</section>
-
-
-<!-- LIVE CONSOLE -->
-<section class="console">
-<h2>Live JavaScript Console</h2>
-<p>All task results will appear here.</p>
-
-<div id="consoleOutput">
-Welcome to JavaScript Practice Console!
-
-Run a task to see the result here.
-</div>
-
-<button class="clear" onclick="clearConsole()">Clear Console</button>
-</section>
-
-
-<footer>
-JavaScript Practice | Day 5
-</footer>
-
-</div>
-
-
-<script>
-
-// COMMON OUTPUT FUNCTION
-
-function showOutput(task, message, outputId) {
-
-    document.getElementById(outputId).textContent = message;
-
-    const consoleBox = document.getElementById("consoleOutput");
-
-    consoleBox.textContent +=
-        "\n\n> " + task +
-        "\n" + message;
-
-    consoleBox.scrollTop = consoleBox.scrollHeight;
-}
-
-
-// CLEAR CONSOLE
-
-function clearConsole() {
-    document.getElementById("consoleOutput").textContent =
-        "Console cleared. Run a task to continue.";
-}
-
-
-// GET NUMBER FUNCTION
-
-function getNumber(id) {
-
-    const value = document.getElementById(id).value.trim();
-
-    if (value === "") {
-        throw new Error("Please enter the required number.");
-    }
-
-    const number = Number(value);
-
-    if (!Number.isFinite(number)) {
-        throw new Error("Please enter a valid number.");
-    }
-
-    return number;
-}
-
-
-// TASK 1: VARIABLES
-
-function task1() {
-
-    const name = document.getElementById("nameInput").value.trim();
-    const ageValue = document.getElementById("ageInput").value.trim();
-    const college = document.getElementById("collegeInput").value.trim();
-
-    if (name === "" || ageValue === "" || college === "") {
-        showOutput("Task 1", "Please fill in all fields.", "output1");
-        return;
-    }
-
-    const age = Number(ageValue);
-
-    if (!Number.isInteger(age) || age < 0) {
-        showOutput("Task 1", "Please enter a valid age.", "output1");
-        return;
-    }
-
-    var studentName = name;
-    let studentAge = age;
-    const collegeName = college;
-
-    const message =
-        "Student Name: " + studentName +
-        "\nStudent Age: " + studentAge +
-        "\nCollege: " + collegeName +
-        "\n\nName Type: " + typeof studentName +
-        "\nAge Type: " + typeof studentAge +
-        "\nCollege Type: " + typeof collegeName;
-
-    showOutput("Task 1 - Variables", message, "output1");
-}
-
-
-// TASK 2: DATA TYPES
-
-function task2() {
-
-    const input = document.getElementById("typeInput").value.trim();
-
-    if (input === "") {
-        showOutput("Task 2", "Please enter a value.", "output2");
-        return;
-    }
-
-    let value;
-    let detectedType;
-
-    if (input.toLowerCase() === "true" ||
-        input.toLowerCase() === "false") {
-
-        value = input.toLowerCase() === "true";
-        detectedType = "Boolean";
-
-    } else if (input.toLowerCase() === "null") {
-
-        value = null;
-        detectedType = "Null";
-
-    } else if (input.toLowerCase() === "undefined") {
-
-        value = undefined;
-        detectedType = "Undefined";
-
-    } else if (Number.isFinite(Number(input))) {
-
-        value = Number(input);
-        detectedType = "Number";
-
-    } else {
-
-        value = input;
-        detectedType = "String";
-    }
-
-    const message =
-        "Entered Value: " + input +
-        "\nDetected Type: " + detectedType +
-        "\nType of Result: " + typeof value;
-
-    showOutput("Task 2 - Data Types", message, "output2");
-}
-
-
-// TASK 3: ARITHMETIC OPERATORS
-
-function task3() {
-
-    try {
-
-        const a = getNumber("num1");
-        const b = getNumber("num2");
-
-        const message =
-            "First Number: " + a +
-            "\nSecond Number: " + b +
-
-            "\n\nAddition: " + (a + b) +
-            "\nSubtraction: " + (a - b) +
-            "\nMultiplication: " + (a * b) +
-            "\nDivision: " + (b === 0 ? "Cannot divide by zero" : a / b) +
-            "\nRemainder: " + (b === 0 ? "Cannot divide by zero" : a % b);
-
-        showOutput("Task 3 - Arithmetic Operators", message, "output3");
-
-    } catch (error) {
-        showOutput("Task 3", error.message, "output3");
-    }
-}
-
-
-// TASK 4: COMPARISON AND LOGICAL OPERATORS
-
-function task4() {
-
-    try {
-
-        const a = getNumber("compare1");
-        const b = getNumber("compare2");
-
-        const message =
-            "First Number: " + a +
-            "\nSecond Number: " + b +
-
-            "\n\n--- Comparison Operators ---" +
-            "\na > b: " + (a > b) +
-            "\na < b: " + (a < b) +
-            "\na >= b: " + (a >= b) +
-            "\na <= b: " + (a <= b) +
-            "\na === b: " + (a === b) +
-            "\na !== b: " + (a !== b) +
-
-            "\n\n--- Logical Operators ---" +
-            "\na > 0 && b > 0: " + (a > 0 && b > 0) +
-            "\na > 0 || b > 0: " + (a > 0 || b > 0) +
-            "\n!(a > 0): " + !(a > 0);
-
-        showOutput("Task 4 - Comparison and Logical Operators",
-                   message, "output4");
-
-    } catch (error) {
-        showOutput("Task 4", error.message, "output4");
-    }
-}
-
-
-// TASK 5: EVEN OR ODD
-
-function task5() {
-
-    try {
-
-        const number = getNumber("evenOddNumber");
-
-        if (!Number.isInteger(number)) {
-            throw new Error("Please enter a whole number.");
-        }
-
-        let result;
-
-        if (number % 2 === 0) {
-            result = number + " is an EVEN number.";
-        } else {
-            result = number + " is an ODD number.";
-        }
-
-        showOutput("Task 5 - Even or Odd", result, "output5");
-
-    } catch (error) {
-        showOutput("Task 5", error.message, "output5");
-    }
-}
-
-
-// TASK 6: LARGEST OF THREE NUMBERS
-
-function task6() {
-
-    try {
-
-        const a = getNumber("largest1");
-        const b = getNumber("largest2");
-        const c = getNumber("largest3");
-
-        let result;
-
-        if (a === b && b === c) {
-            result = "All three numbers are equal: " + a;
-        } else if (a >= b && a >= c) {
-            result = "Largest number is: " + a;
-        } else if (b >= a && b >= c) {
-            result = "Largest number is: " + b;
-        } else {
-            result = "Largest number is: " + c;
-        }
-
-        const message =
-            "First Number: " + a +
-            "\nSecond Number: " + b +
-            "\nThird Number: " + c +
-            "\n\n" + result;
-
-        showOutput("Task 6 - Largest Number", message, "output6");
-
-    } catch (error) {
-        showOutput("Task 6", error.message, "output6");
-    }
-}
-
-
-// TASK 7: MULTIPLICATION TABLE
-
-function task7() {
-
-    try {
-
-        const i = getNumber("tableNumber");
-        const j = getNumber("tableLimit");
-
-        if (!Number.isInteger(i) || !Number.isInteger(j)) {
-            throw new Error("Please enter whole numbers.");
-        }
-
-        if (j < 1 || j > 1000) {
-            throw new Error("The limit must be between 1 and 1000.");
-        }
-
-        let result = "";
-
-        for (let count = 1; count <= j; count++) {
-
-            result += i + " x " + count + " = " +
-                      (i * count) + "\n";
-        }
-
-        const message =
-            "Multiplication Table: " + i +
-            "\nLimit: " + j +
-            "\n\n" + result;
-
-        showOutput("Task 7 - Multiplication Table", message, "output7");
-
-    } catch (error) {
-        showOutput("Task 7", error.message, "output7");
-    }
-}
-
-
-// TASK 8: ARRAY OPERATIONS
-
-function task8() {
-
-    const input = document.getElementById("arrayInput").value.trim();
-
-    if (input === "") {
-        showOutput("Task 8", "Please enter numbers.", "output8");
-        return;
-    }
-
-    const values = input.split(",").map(value => value.trim());
-
-    if (values.some(value => value === "")) {
-        showOutput("Task 8", "Please enter valid comma-separated numbers.", "output8");
-        return;
-    }
-
-    const numbers = values.map(Number);
-
-    if (numbers.some(number => !Number.isFinite(number))) {
-        showOutput("Task 8", "Only valid numbers are allowed.", "output8");
-        return;
-    }
-
-    const total = numbers.reduce((sum, number) => sum + number, 0);
-    const average = total / numbers.length;
-    const largest = Math.max(...numbers);
-    const smallest = Math.min(...numbers);
-
-    const message =
-        "Original Array: [" + numbers.join(", ") + "]" +
-        "\nArray Length: " + numbers.length +
-        "\nFirst Element: " + numbers[0] +
-        "\nLast Element: " + numbers[numbers.length - 1] +
-        "\nSum of Elements: " + total +
-        "\nAverage: " + average.toFixed(2) +
-        "\nLargest Element: " + largest +
-        "\nSmallest Element: " + smallest;
-
-    showOutput("Task 8 - Array Operations", message, "output8");
-}
-
-</script>
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 CampusConnect | All Rights Reserved</p>
+        <p>Designed for Students ❤️</p>
+    </footer>
 
 </body>
 </html>

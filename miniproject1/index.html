@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geethanjali Canteen</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f2f2f2;
+            color: #222;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            margin: 20px auto;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e5e5e5;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: normal;
+            margin: 0 0 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            background: white;
+        }
+
+        .table-heading,
+        .food-row {
+            display: grid;
+            grid-template-columns: 1fr 75px;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .table-heading {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .food-row input {
+            margin: 0;
+            padding: 7px;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            border: 1px solid #bbb;
+            border-radius: 7px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #f2f2f2;
+        }
+
+        #billSection {
+            display: none;
+        }
+
+        .bill-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 14px;
+            margin: 12px 0;
+        }
+
+        .bill-name {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .total {
+            border-top: 1px solid #ddd;
+            padding-top: 12px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #39834b;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        .new-order {
+            color: #52758d;
+            font-size: 13px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        .new-order:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                margin: 5px auto;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            .food-row {
+                font-size: 13px;
+            }
+
+            input,
+            button {
+                font-size: 14px;
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .container {
+                max-width: 650px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Canteen Input Form -->
+        <div class="panel">
+
+            <h2>Geethanjali canteen</h2>
+
+            <form id="billForm" autocomplete="off">
+
+                <label for="studentName">Student name</label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    name="studentName"
+                    placeholder="Enter student name"
+                    autocomplete="off"
+                    required
+                >
+
+                <div class="table-heading">
+                    <span>Item</span>
+                    <span>Qty</span>
+                </div>
+
+                <div class="food-row">
+                    <span>Veg biryani ₹120</span>
+                    <input
+                        type="number"
+                        id="biryani"
+                        value="0"
+                        min="0"
+                        step="1"
+                    >
+                </div>
+
+                <div class="food-row">
+                    <span>Masala dosa ₹60</span>
+                    <input
+                        type="number"
+                        id="dosa"
+                        value="0"
+                        min="0"
+                        step="1"
+                    >
+                </div>
+
+                <div class="food-row">
+                    <span>Tea ₹15</span>
+                    <input
+                        type="number"
+                        id="tea"
+                        value="0"
+                        min="0"
+                        step="1"
+                    >
+                </div>
+
+                <button type="submit">Generate bill</button>
+
+            </form>
+
+        </div>
+
+        <!-- Bill Display Below Form -->
+        <div class="panel" id="billSection">
+
+            <div id="billOutput"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const form = document.getElementById("billForm");
+
+        const billSection = document.getElementById("billSection");
+
+        // Reset form when page opens or is restored
+        function clearForm() {
+
+            form.reset();
+
+            document.getElementById("studentName").value = "";
+            document.getElementById("biryani").value = 0;
+            document.getElementById("dosa").value = 0;
+            document.getElementById("tea").value = 0;
+
+            billSection.style.display = "none";
+            document.getElementById("billOutput").innerHTML = "";
+
+        }
+
+        window.addEventListener("pageshow", function() {
+            clearForm();
+        });
+
+        // Generate bill
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const order = {
+
+                studentName: document.getElementById("studentName").value.trim(),
+
+                biryani: Number(document.getElementById("biryani").value),
+
+                dosa: Number(document.getElementById("dosa").value),
+
+                tea: Number(document.getElementById("tea").value)
+
+            };
+
+            if (!order.studentName) {
+                alert("Please enter student name");
+                return;
+            }
+
+            const quantities = [
+                order.biryani,
+                order.dosa,
+                order.tea
+            ];
+
+            if (quantities.some(q => !Number.isInteger(q) || q < 0)) {
+                alert("Please enter valid quantities");
+                return;
+            }
+
+            if (quantities.every(q => q === 0)) {
+                alert("Please select at least one food item");
+                return;
+            }
+
+            try {
+
+                const response = await fetch("/bill", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(order)
+
+                });
+
+                const bill = await response.json();
+
+                if (!response.ok) {
+                    alert(bill.message);
+                    return;
+                }
+
+                showBill(bill);
+
+            } catch (error) {
+
+                alert("Unable to connect to server. Please try again.");
+
+            }
+
+        });
+
+        // Display generated bill
+        function showBill(bill) {
+
+            let itemsHTML = "";
+
+            bill.items.forEach(function(item) {
+
+                itemsHTML += `
+                    <div class="bill-line">
+                        <span>${item.name} × ${item.quantity}</span>
+                        <span>₹${item.amount.toFixed(2)}</span>
+                    </div>
+                `;
+
+            });
+
+            document.getElementById("billOutput").innerHTML = `
+
+                <h2>Bill ${bill.orderId}</h2>
+
+                <div class="bill-name">
+                    ${bill.studentName}
+                </div>
+
+                ${itemsHTML}
+
+                <div class="bill-line">
+                    <span>Subtotal</span>
+                    <span>₹${bill.subtotal.toFixed(2)}</span>
+                </div>
+
+                <div class="bill-line">
+                    <span>GST 5%</span>
+                    <span>₹${bill.gst.toFixed(2)}</span>
+                </div>
+
+                <div class="bill-line total">
+                    <span>Total</span>
+                    <span>₹${bill.total.toFixed(2)}</span>
+                </div>
+
+                <div class="success">
+                    ✓ Order saved successfully
+                </div>
+
+                <div class="new-order" onclick="newOrder()">
+                    New order
+                </div>
+
+            `;
+
+            billSection.style.display = "block";
+
+            billSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+        // Start a new order
+        function newOrder() {
+
+            clearForm();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+            document.getElementById("studentName").focus();
+
+        }
+
+    </script>
+
+</body>
+</html>
